@@ -67,6 +67,8 @@ Then add one Team Tracker sensor per league, with team `*`.
 
 More detail: [setting up your rooms](CARDS.md#setting-up-your-rooms) and [setting up power](CARDS.md#setting-up-power).
 
+For the Power Use **Today** and **Month** tabs, label each meter's daily energy sensor `energy_today` and its monthly one `energy_month`. If your plugs have none, as with Shelly, [create them as helpers first](CARDS.md#setting-up-power).
+
 Start with one room: give a lamp the `lights` label and a temperature sensor the `thermometer` label. The room appears on the dashboard by itself.
 
 ## 8. Set up the tablet
