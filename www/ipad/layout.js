@@ -41,6 +41,8 @@ const THEMES = {
     // darker status colours, readable on white
     '--ip-cyan': '2,119,189', '--ip-ok': '#1a8a45', '--ip-warn': '#a86f00',
     '--ip-bad': '#c62828', '--ip-pink': '#c2185b', '--ip-alert-yellow': '#d99a00', '--ip-tile-plain': '#8e8e93',
+    // Rooms readings: small round white pills
+    '--ip-pill': '#ffffff', '--ip-pill-size': '10.5px', '--ip-pill-pad': '2px 7px', '--ip-pill-radius': '9px',
     // the white weather icons are swapped for grey ones
     '--ip-wx-white': 'none', '--ip-wx-light': 'inline',
   }),

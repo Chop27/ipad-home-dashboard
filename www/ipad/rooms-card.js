@@ -25,7 +25,7 @@ class IpadRoomsCard extends HTMLElement {
       .title{grid-area:title;min-width:0}
       .status{font-size:11px;font-weight:400;color:var(--ip-muted,rgba(255,255,255,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .pill{font-size:11px;font-weight:400;color:var(--ip-muted,rgba(255,255,255,.65));line-height:14px;padding:4px 8px 2px;border-radius:10px;background:var(--ip-chip,rgba(255,255,255,.08));white-space:nowrap;font-variant-numeric:tabular-nums}
+      .pill{font-size:var(--ip-pill-size,11px);font-weight:400;color:var(--ip-muted,rgba(255,255,255,.65));line-height:14px;padding:var(--ip-pill-pad,4px 8px 2px);border-radius:var(--ip-pill-radius,10px);background:var(--ip-pill,var(--ip-chip,rgba(255,255,255,.08)));white-space:nowrap;font-variant-numeric:tabular-nums}
       .btns{grid-area:btns;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
       button{position:relative;border:0;padding:0;background:none;color:inherit;font-family:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
       /* 30px to look small, 44px to touch */
