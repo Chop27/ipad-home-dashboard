@@ -1,6 +1,6 @@
 # iPad home dashboard for Home Assistant
 
-**Before you start.** This was never meant to be public. It's the dashboard I made for my own home, and I'm sharing it because some people asked. Expect mistakes, and there may well be better ways to do some of it. With Claude's help I removed the hard-coded parts and rewrote much of the code, so others can use it.
+**A note before you start.** This started as my own home dashboard and was never meant to be public. People asked me to share it, so I used Claude to remove the hard-coded parts and rewrite much of the code so others can use it. It has rough edges and may not be the best approach, and it hasn't been tested on another home. Use it as a starting point. To adapt it, you can give an AI assistant the card files and describe what you want. Back up first and don't paste passwords or tokens.
 
 ![The whole dashboard on a clear night](docs/images/dashboard.png)
 
@@ -16,8 +16,6 @@ Made for tablets, and it works on phones too. On a phone held upright (screens u
 - A sky background that follows the sun, the weather and the moon phase
 
 [Install guide](INSTALL.md) · [The cards and where their data comes from](CARDS.md)
-
-**Making changes.** To adapt it, you can give an AI assistant the card file and describe what you want. Back up your dashboard first, don't paste passwords or tokens, and check the result before relying on it.
 
 ## Disclaimer
 
