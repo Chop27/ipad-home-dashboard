@@ -3,7 +3,7 @@
 // so new rooms and devices appear on their own.
 const ORDER = ['ac_unit', 'lights', 'mosquitos'];
 // r,g,b so the fill can be a tint of the ring colour
-const COLOR = { ac_unit: '129,212,250', lights: '245,184,46', mosquitos: '245,184,46' };
+const COLOR = { ac_unit: 'var(--ip-cyan,129,212,250)', lights: 'var(--ip-amber,245,184,46)', mosquitos: 'var(--ip-amber,245,184,46)' };
 
 class IpadRoomsCard extends HTMLElement {
   setConfig(config) {
@@ -14,31 +14,31 @@ class IpadRoomsCard extends HTMLElement {
       /* inline by default, which pushes the icon off centre in its box */
       ha-state-icon{display:flex}
       :host{display:block;height:var(--ipad-h,auto)}
-      .card{box-sizing:border-box;height:var(--ipad-h,auto);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:6px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.26);border-left-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.22);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
+      .card{box-sizing:border-box;height:var(--ipad-h,auto);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:6px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid var(--ip-line,rgba(255,255,255,.08));border-top-color:var(--ip-line,rgba(255,255,255,.26));border-left-color:var(--ip-line,rgba(255,255,255,.26));box-shadow:var(--ip-shadow,inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22));text-shadow:var(--ip-tshadow,0 1px 3px rgba(0,0,0,.22));color:var(--ip-text,#fff);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
       h2{margin:0;padding:8px 10px;font-size:15px;font-weight:600}
       .list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0 -6px 6px 0;padding-right:10px}
-      .list::-webkit-scrollbar{width:4px}.list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
-      .room{flex:0 0 auto;display:grid;grid-template-columns:auto minmax(92px,1fr) minmax(0,auto);grid-template-areas:"icon title top" "icon title btns";align-content:center;align-items:center;column-gap:10px;padding:10px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+      .list::-webkit-scrollbar{width:4px}.list::-webkit-scrollbar-thumb{background:var(--ip-thumb,rgba(255,255,255,.2));border-radius:2px}
+      .room{flex:0 0 auto;display:grid;grid-template-columns:auto minmax(92px,1fr) minmax(0,auto);grid-template-areas:"icon title top" "icon title btns";align-content:center;align-items:center;column-gap:10px;padding:10px;border-radius:18px;background:var(--ip-inner,rgba(255,255,255,.04));border:1px solid var(--ip-line,rgba(255,255,255,.08))}
       .top{grid-area:top;display:flex;justify-content:flex-end;align-items:center;gap:6px;min-height:20px}
-      .icon{grid-area:icon;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);--mdc-icon-size:22px}
-      .icon.on{background:rgba(245,197,66,.2);color:#f5c542}
+      .icon{grid-area:icon;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ip-chip,rgba(255,255,255,.08));color:var(--ip-muted,rgba(255,255,255,.55));--mdc-icon-size:22px}
+      .icon.on{background:rgba(var(--ip-amber,245,197,66),.2);color:rgb(var(--ip-amber,245,197,66))}
       .title{grid-area:title;min-width:0}
-      .status{font-size:11px;font-weight:400;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .status{font-size:11px;font-weight:400;color:var(--ip-muted,rgba(255,255,255,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .pill{font-size:11px;font-weight:400;color:rgba(255,255,255,.65);line-height:14px;padding:4px 8px 2px;border-radius:10px;background:rgba(255,255,255,.08);white-space:nowrap;font-variant-numeric:tabular-nums}
+      .pill{font-size:11px;font-weight:400;color:var(--ip-muted,rgba(255,255,255,.65));line-height:14px;padding:4px 8px 2px;border-radius:10px;background:var(--ip-chip,rgba(255,255,255,.08));white-space:nowrap;font-variant-numeric:tabular-nums}
       .btns{grid-area:btns;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
       button{position:relative;border:0;padding:0;background:none;color:inherit;font-family:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
       /* 30px to look small, 44px to touch */
       button::after{content:"";position:absolute;inset:-7px -5px}
       .btn,.sensor{height:30px;min-width:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:3px;--mdc-icon-size:18px}
-      .btn,.sensor{background:rgba(255,255,255,.08);color:rgba(255,255,255,.65)}
+      .btn,.sensor{background:var(--ip-chip,rgba(255,255,255,.08));color:var(--ip-muted,rgba(255,255,255,.65))}
       .sensor{font-size:11px}
       /* plant moisture needs room for its number */
       .sensor.value{padding:0 10px}
       .btn.on,.sensor.on{background:rgba(var(--c),.18);color:rgb(var(--c))}
-      .sensor{--c:255,138,60}
+      .sensor{--c:var(--ip-orange,255,138,60)}
       /* dry plant */
-      .sensor.low{background:rgba(229,57,53,.2);color:#ff6b68}
+      .sensor.low{background:rgba(229,57,53,.2);color:var(--ip-bad,#ff6b68)}
       .off{opacity:.35}
       /* card option phone_hide_pressure: areas whose pressure reading is left out on phones */
       @media (max-width:500px){.phone-hide{display:none}}

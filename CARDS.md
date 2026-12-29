@@ -44,6 +44,7 @@ A room appears as soon as it has a reading, a button, a sensor or a status icon.
 | Alert chips | the `alerts` list in the card settings. A chip shows while its entity is `on` |
 | Date and clock | the tablet |
 | Menu button | hides or shows the Home Assistant sidebar on this device |
+| Style button | Light, Dark or Weather (the sky backgrounds, the default). Each device remembers its own choice. Light uses the icons in `weather_icons/apple-light` |
 
 Tapping a chip opens the entity. With `dismiss: true` it turns the `input_boolean` off.
 

@@ -33,19 +33,19 @@ class IpadSportsCard extends HTMLElement {
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>
       :host{display:block;height:var(--ipad-h,auto)}
-      .card{box-sizing:border-box;height:var(--ipad-h,380px);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:5px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.26);border-left-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.22);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
+      .card{box-sizing:border-box;height:var(--ipad-h,380px);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:5px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid var(--ip-line,rgba(255,255,255,.08));border-top-color:var(--ip-line,rgba(255,255,255,.26));border-left-color:var(--ip-line,rgba(255,255,255,.26));box-shadow:var(--ip-shadow,inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22));text-shadow:var(--ip-tshadow,0 1px 3px rgba(0,0,0,.22));color:var(--ip-text,#fff);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
       header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 4px 10px}
       h2{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .tabs.many{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
       .tabs[hidden]{display:none}
-      .tabs{flex:none;display:flex;padding:2px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
-      button{position:relative;height:30px;padding:0 13px;border:0;border-radius:15px;background:none;color:rgba(255,255,255,.65);font-family:inherit;font-size:12px;font-weight:500;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+      .tabs{flex:none;display:flex;padding:2px;border-radius:18px;background:var(--ip-seg,rgba(0,0,0,.22));border:1px solid var(--ip-line,rgba(255,255,255,.08))}
+      button{position:relative;height:30px;padding:0 13px;border:0;border-radius:15px;background:none;color:var(--ip-muted,rgba(255,255,255,.65));font-family:inherit;font-size:12px;font-weight:500;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
       button::after{content:"";position:absolute;inset:-7px 0}
-      button[aria-selected=true]{background:#f2f2f7;color:#14141c}
-      .week{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-align:center;color:rgba(255,255,255,.65);padding:6px 0 2px}
+      button[aria-selected=true]{background:var(--ip-sel-bg,#f2f2f7);color:var(--ip-sel-fg,#14141c)}
+      .week{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-align:center;color:var(--ip-muted,rgba(255,255,255,.65));padding:6px 0 2px}
       .list{flex:1;min-height:0;overflow-y:auto;margin:0 -6px 0 0;padding-right:10px}
-      .list::-webkit-scrollbar{width:4px}.list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
-      .match{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;min-height:46px;border-bottom:1px solid rgba(255,255,255,.1)}
+      .list::-webkit-scrollbar{width:4px}.list::-webkit-scrollbar-thumb{background:var(--ip-thumb,rgba(255,255,255,.2));border-radius:2px}
+      .match{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;min-height:46px;border-bottom:1px solid var(--ip-line,rgba(255,255,255,.1))}
       .match:last-child{border-bottom:0}
       .team{display:flex;align-items:center;gap:10px;min-width:0;font-size:13px;font-weight:500}
       .team.home{justify-content:flex-end}
@@ -53,11 +53,11 @@ class IpadSportsCard extends HTMLElement {
       .team img{width:28px;height:28px;flex:none;object-fit:contain}
       .mid{display:flex;flex-direction:column;align-items:center;gap:4px}
       .mid b{font-size:13px;line-height:15px;font-weight:600;white-space:nowrap}
-      .mid small{font-size:11px;line-height:12px;color:rgba(255,255,255,.65);white-space:nowrap}
+      .mid small{font-size:11px;line-height:12px;color:var(--ip-muted,rgba(255,255,255,.65));white-space:nowrap}
       .live b{padding:2px 6px;border-radius:7px;background:rgba(255,50,50,.2);border:1px solid rgba(255,80,80,.5)}
       .live small{color:#ff6464}
-      .post b{color:rgba(255,255,255,.65)}
-      .empty{padding:20px;text-align:center;font-size:13px;color:rgba(255,255,255,.65)}
+      .post b{color:var(--ip-muted,rgba(255,255,255,.65))}
+      .empty{padding:20px;text-align:center;font-size:13px;color:var(--ip-muted,rgba(255,255,255,.65))}
     </style>
     <div class="card">
       <header><h2>Game Day</h2><div class="tabs" role="tablist"></div></header>

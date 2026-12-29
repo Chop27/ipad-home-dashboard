@@ -4,7 +4,7 @@
 const VF = 'vodafone_station';
 const UPNP = 'upnp';
 const TABS = [['server', 'Server', 'mdi:server'], ['network', 'Network', 'mdi:lan']];
-const COLORS = ['#2bbf5e', '#eab308', '#e53935'];
+const COLORS = ['var(--ip-ok,#2bbf5e)', 'var(--ip-warn,#eab308)', 'var(--ip-bad,#e53935)'];
 const [OK, WARN, BAD] = [0, 1, 2];
 
 const ago = (ms) => {
@@ -29,54 +29,54 @@ class IpadHealthCard extends HTMLElement {
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>
       :host{display:block;height:var(--ipad-h,auto)}
-      .card{position:relative;box-sizing:border-box;height:var(--ipad-h,380px);max-height:var(--ipad-max,none);display:flex;flex-direction:column;gap:6px;padding:5px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.26);border-left-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.22);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif;overflow:hidden}
+      .card{position:relative;box-sizing:border-box;height:var(--ipad-h,380px);max-height:var(--ipad-max,none);display:flex;flex-direction:column;gap:6px;padding:5px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid var(--ip-line,rgba(255,255,255,.08));border-top-color:var(--ip-line,rgba(255,255,255,.26));border-left-color:var(--ip-line,rgba(255,255,255,.26));box-shadow:var(--ip-shadow,inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22));text-shadow:var(--ip-tshadow,0 1px 3px rgba(0,0,0,.22));color:var(--ip-text,#fff);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif;overflow:hidden}
       h2{margin:0;padding-left:6px;font-size:15px;font-weight:600;white-space:nowrap}
       header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 0}
       ha-icon{display:flex;flex:none;--mdc-icon-size:14px;width:14px;height:14px}
       button{border:0;background:none;padding:0;color:inherit;font-family:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
-      .tabs{flex:none;display:flex;padding:2px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
-      .tabs button{position:relative;height:30px;padding:0 13px;border-radius:15px;color:rgba(255,255,255,.65);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}
+      .tabs{flex:none;display:flex;padding:2px;border-radius:18px;background:var(--ip-seg,rgba(0,0,0,.22));border:1px solid var(--ip-line,rgba(255,255,255,.08))}
+      .tabs button{position:relative;height:30px;padding:0 13px;border-radius:15px;color:var(--ip-muted,rgba(255,255,255,.65));font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}
       .tabs button::after{content:"";position:absolute;inset:-7px 0}
-      .tabs button[aria-selected=true]{background:#f2f2f7;color:#14141c}
+      .tabs button[aria-selected=true]{background:var(--ip-sel-bg,#f2f2f7);color:var(--ip-sel-fg,#14141c)}
       .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;margin-right:-6px;padding-right:6px}
-      .body::-webkit-scrollbar{width:4px}.body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
+      .body::-webkit-scrollbar{width:4px}.body::-webkit-scrollbar-thumb{background:var(--ip-thumb,rgba(255,255,255,.2));border-radius:2px}
       section{flex:none;display:flex;flex-direction:column;gap:7px;margin-top:auto}
       section:last-child{margin-bottom:auto}
-      h4{margin:0;display:flex;align-items:center;gap:6px;padding-left:4px;font-size:10px;font-weight:600;line-height:13px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden}
+      h4{margin:0;display:flex;align-items:center;gap:6px;padding-left:4px;font-size:10px;font-weight:600;line-height:13px;letter-spacing:1px;text-transform:uppercase;color:var(--ip-muted,rgba(255,255,255,.65));white-space:nowrap;overflow:hidden}
       h4 i{width:7px;height:7px;flex:none;border-radius:50%}
-      h4.main{margin-bottom:5px;gap:8px;text-transform:none;letter-spacing:0;color:#fff}
-      h4.main ha-icon{--mdc-icon-size:26px;width:26px;height:26px;color:#c7ccda}
+      h4.main{margin-bottom:5px;gap:8px;text-transform:none;letter-spacing:0;color:var(--ip-text,#fff)}
+      h4.main ha-icon{--mdc-icon-size:26px;width:26px;height:26px;color:var(--ip-icon,#c7ccda)}
       h4.main span{display:flex;flex-direction:column;min-width:0}
       h4.main b{font-size:15px;line-height:18px}
       h4.main small{font-weight:400;font-size:11px}
       h4.main em{font-style:normal}
       .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:76px;gap:6px}
-      .tile{position:relative;min-width:0;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:8px 8px 13px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);text-align:left;overflow:hidden}
-      .head{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;line-height:16px;color:#fff;white-space:nowrap}
-      .head ha-icon{color:#c7ccda}
+      .tile{position:relative;min-width:0;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:8px 8px 13px;border-radius:13px;background:var(--ip-inner,rgba(255,255,255,.045));border:1px solid var(--ip-line,rgba(255,255,255,.09));text-align:left;overflow:hidden}
+      .head{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;line-height:16px;color:var(--ip-text,#fff);white-space:nowrap}
+      .head ha-icon{color:var(--ip-icon,#c7ccda)}
       .text{min-width:0;display:flex;flex-direction:column}
-      button.tile{background:rgba(129,212,250,.1);border-color:rgba(129,212,250,.28)}
-      button.tile:active{background:rgba(129,212,250,.22)}
+      button.tile{background:rgba(var(--ip-cyan,129,212,250),.1);border-color:rgba(var(--ip-cyan,129,212,250),.28)}
+      button.tile:active{background:rgba(var(--ip-cyan,129,212,250),.22)}
       b{font-size:18px;font-weight:600;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-      small{font-size:11px;line-height:13px;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      small{font-size:11px;line-height:13px;color:var(--ip-muted,rgba(255,255,255,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .unit{font-weight:400;margin-left:1px}
-      .bar{position:absolute;left:9px;right:9px;bottom:6px;height:3px;overflow:hidden;border-radius:2px;background:rgba(255,255,255,.12)}
+      .bar{position:absolute;left:9px;right:9px;bottom:6px;height:3px;overflow:hidden;border-radius:2px;background:var(--ip-track,rgba(255,255,255,.12))}
       .bar div{height:100%;border-radius:1px}
-      .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;background:#1b1c20;text-align:center}
+      .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;background:var(--ip-panel,#1b1c20);text-align:center}
       .overlay[hidden]{display:none}
       .overlay h3{margin:0;font-size:15px;font-weight:600}
-      .overlay p{margin:0;font-size:11px;color:rgba(255,255,255,.65)}
+      .overlay p{margin:0;font-size:11px;color:var(--ip-muted,rgba(255,255,255,.65))}
       .overlay .qr{flex:1;min-height:0;width:100%;display:flex;justify-content:center}
       .overlay .qr img{height:100%;max-width:100%;aspect-ratio:1;box-sizing:border-box;padding:6px;object-fit:contain;image-rendering:pixelated;border-radius:12px;background:#fff}
       .overlay .qr~ul{flex:none;max-height:58px}
       .overlay ul{flex:1;min-height:0;align-self:stretch;overflow-y:auto;margin:0 -12px 0 0;padding:0 8px 0 0;list-style:none;font-size:13px;text-align:left}
-      .overlay ul::-webkit-scrollbar{width:4px}.overlay ul::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
-      .overlay li{display:flex;justify-content:space-between;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+      .overlay ul::-webkit-scrollbar{width:4px}.overlay ul::-webkit-scrollbar-thumb{background:var(--ip-thumb,rgba(255,255,255,.2));border-radius:2px}
+      .overlay li{display:flex;justify-content:space-between;gap:8px;padding:6px 4px;border-bottom:1px solid var(--ip-line,rgba(255,255,255,.08))}
       .overlay li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .overlay li span:last-child{flex:none;color:rgba(255,255,255,.65)}
+      .overlay li span:last-child{flex:none;color:var(--ip-muted,rgba(255,255,255,.65))}
       .actions{display:flex;gap:8px;margin-top:auto}
-      .actions button{height:44px;min-width:96px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.1);font-size:13px}
-      .actions button.primary{background:#f2f2f7;color:#14141c}
+      .actions button{height:44px;min-width:96px;padding:0 18px;border-radius:22px;background:var(--ip-chip,rgba(255,255,255,.1));font-size:13px}
+      .actions button.primary{background:var(--ip-sel-bg,#f2f2f7);color:var(--ip-sel-fg,#14141c)}
     </style>
     <div class="card">
       <header><h2>System</h2><div class="tabs" role="tablist">${TABS.map(([id, label, icon]) => `<button type="button" role="tab" data-tab="${id}"><ha-icon icon="${icon}"></ha-icon>${label}</button>`).join('')}</div></header>

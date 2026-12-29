@@ -6,14 +6,15 @@ button_card_templates:
       - padding: 10px 15px
       - background: var(--glass-fill, rgba(255, 255, 255, 0.08))
       - border-radius: 24px
-      - border: 1px solid rgba(255, 255, 255, 0.08)
+      - border: 1px solid var(--ip-line, rgba(255, 255, 255, 0.08))
       - position: relative
-      - box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 8px 28px rgba(0, 0, 0, 0.22)
-      - border-top-color: rgba(255, 255, 255, 0.26)
-      - border-left-color: rgba(255, 255, 255, 0.26)
+      - box-shadow: var(--ip-shadow, inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 8px 28px rgba(0, 0, 0, 0.22))
+      - border-top-color: var(--ip-line, rgba(255, 255, 255, 0.26))
+      - border-left-color: var(--ip-line, rgba(255, 255, 255, 0.26))
       - -webkit-backdrop-filter: var(--glass-blur, blur(28px) saturate(190%))
       - backdrop-filter: var(--glass-blur, blur(28px) saturate(190%))
-      - text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22)
+      - text-shadow: var(--ip-tshadow, 0 1px 3px rgba(0, 0, 0, 0.22))
+      - color: var(--ip-text, var(--primary-text-color))
       grid:
       - grid-template-areas: |
           "top"
@@ -112,12 +113,12 @@ views:
             orange_alert_words:
             - orange
           colors:
-            text: white
-            divider: rgba(255, 255, 255, 0.2)
-            bar_track: rgba(255, 255, 255, 0.1)
+            text: var(--ip-text, white)
+            divider: var(--ip-line, rgba(255, 255, 255, 0.2))
+            bar_track: var(--ip-track, rgba(255, 255, 255, 0.1))
             alert_red: '#ff3b30'
             alert_orange: '#ff9500'
-            alert_yellow: '#ffcc00'
+            alert_yellow: 'var(--ip-alert-yellow, #ffcc00)'
           temperature_scale:
           - - -10
             - '#3d83f5'
@@ -261,7 +262,9 @@ views:
                 return `<ha-icon icon="mdi:${pair[1]}" style="display: inline-flex; --mdc-icon-size: ${size}px; color: ${variables.colors.text}; ${box}"></ha-icon>`;
               }
               const src = (file) => `${variables.icon_path}${file}.${variables.icon_format}`;
-              return `<img src="${src(pair[0])}" style="${box}" onerror="this.onerror=null; this.src='${src(variables.icon_map.cloudy[0])}';">`;
+              const img = (from, show) => `<img src="${from(pair[0])}" style="${box} display: ${show};" onerror="this.onerror=null; this.src='${from(variables.icon_map.cloudy[0])}';">`;
+              const light = (file) => `${variables.icon_path.replace(/\/$/, '')}-light/${file}.${variables.icon_format}`;
+              return img(src, 'var(--ip-wx-white, inline)') + img(light, 'var(--ip-wx-light, none)');
             };
             ]]]
           alerts: |
@@ -524,7 +527,8 @@ views:
       stack:
       - card:
           type: custom:ipad-rooms-card
-          phone_hide_pressure: [server]
+          phone_hide_pressure:
+          - server
         size: 6
         phone: 3
       - card:
@@ -544,19 +548,20 @@ views:
           show_label: false
           styles:
             card:
-            - background: linear-gradient(160deg, rgba(32, 33, 38, 0.68), rgba(14, 15, 18, 0.74))
+            - background: var(--ip-card, linear-gradient(160deg, rgba(32, 33, 38, 0.68), rgba(14, 15, 18, 0.74)))
             - padding: 19px 6px 14px 18px
             - border-radius: 24px
-            - border: 1px solid rgba(255, 255, 255, 0.08)
+            - border: 1px solid var(--ip-line, rgba(255, 255, 255, 0.08))
             - height: 100%
             - overflow: hidden
-            - box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 8px 28px rgba(0, 0, 0, 0.22)
+            - box-shadow: var(--ip-shadow, inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 8px 28px rgba(0, 0, 0, 0.22))
             - font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Roboto, sans-serif
-            - border-top-color: rgba(255, 255, 255, 0.26)
-            - border-left-color: rgba(255, 255, 255, 0.26)
-            - -webkit-backdrop-filter: blur(28px) saturate(190%)
-            - backdrop-filter: blur(28px) saturate(190%)
-            - text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22)
+            - border-top-color: var(--ip-line, rgba(255, 255, 255, 0.26))
+            - border-left-color: var(--ip-line, rgba(255, 255, 255, 0.26))
+            - -webkit-backdrop-filter: var(--ip-blur, blur(28px) saturate(190%))
+            - backdrop-filter: var(--ip-blur, blur(28px) saturate(190%))
+            - text-shadow: var(--ip-tshadow, 0 1px 3px rgba(0, 0, 0, 0.22))
+            - color: var(--ip-text, var(--primary-text-color))
             grid:
             - grid-template-areas: '"left right"'
             - grid-template-columns: 47% 53%
@@ -574,12 +579,8 @@ views:
               - align-self: stretch
               - min-height: '0'
           custom_fields:
-            left: "[[[\n  const eventPink   = '#FF69B4';\n  const todayColor  = '#FF453A';\n  const bgHighlight = 'rgba(255, 105, 180, 0.15)';\n\n  const now   = new Date();\n  const dayName = now.toLocaleString('en-US', { weekday: 'long' });\n  const dayNum  = now.getDate();\n\n  function startOfDay(d) {\n    return new Date(d.getFullYear(), d.getMonth(), d.getDate());\n  }\n  function todayMidnight() {\n    return startOfDay(now);\n  }\n  function diffDays(d) {\n    return Math.round((startOfDay(d) - todayMidnight()) / 86400000);\n  }\n  function isAllDay(startStr) {\n    // all-day: \"2025-04-01\" (no T), timed: \"2025-04-01T14:00:00+...\"\n    return startStr && !startStr.includes('T');\n  }\n  function fmtTime(str) {\n    return new Date(str).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });\n  }\n\n  const calIconSvg = `\n    <svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"\
-              1.5\" y=\"2.5\" width=\"7\" height=\"6\" rx=\"1\" fill=\"none\" stroke=\"#20191d\" stroke-width=\"0.9\"/>\n      <line x1=\"1.5\" y1=\"4.5\" x2=\"8.5\" y2=\"4.5\" stroke=\"#20191d\" stroke-width=\"0.9\"/>\n      <line x1=\"3\" y1=\"1.5\" x2=\"3\" y2=\"3.5\" stroke=\"#20191d\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n      <line x1=\"7\" y1=\"1.5\" x2=\"7\" y2=\"3.5\" stroke=\"#20191d\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n      <circle cx=\"3.5\" cy=\"6.5\" r=\"0.7\" fill=\"#20191d\"/>\n      <circle cx=\"5.5\" cy=\"6.5\" r=\"0.7\" fill=\"#20191d\"/>\n    </svg>`;\n\n  function renderEvent(ev) {\n    if (isAllDay(ev.start)) {\n      return `\n        <div style=\"display:flex;align-items:center;gap:5px;background:${bgHighlight};border-radius:20px;padding:2px 10px 2px 2px;\">\n          <div style=\"background:${eventPink};border-radius:25px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">${calIconSvg}</div>\n  \
-              \        <span style=\"color:${eventPink};font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${ev.summary}</span>\n        </div>`;\n    } else {\n      return `\n        <div style=\"display:flex;align-items:center;gap:6px;padding:2px 4px;\">\n          <div style=\"width:3px;height:24px;background:rgba(255,255,255,0.3);border-radius:2px;flex-shrink:0;align-self:center;\"></div>\n          <div style=\"flex:1;min-width:0;\">\n            <div style=\"color:white;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${ev.summary}</div>\n            <div style=\"color:rgba(255,255,255,0.65);font-size:11px;white-space:nowrap;\">${fmtTime(ev.start)} – ${fmtTime(ev.end)}</div>\n          </div>\n        </div>`;\n    }\n  }\n\n  // ── Read events from sensor attribute ────────────────────────────────\n  const sensor = states['sensor.calendar_events'];\n  const allEvents = (sensor && sensor.attributes.events)\
-              \ ? sensor.attributes.events : [];\n\n  // Group into today vs upcoming days (within 5 days)\n  const todayEvents = [];\n  const dayMap = {}; // key: \"YYYY-MM-DD\" → { label, events[] }\n\n  for (const ev of allEvents) {\n    const startStr = ev.start;\n    const endStr   = ev.end;\n    const evDate   = new Date(startStr);\n    const endDate  = new Date(isAllDay(endStr) ? endStr + 'T00:00:00' : endStr);\n    const diff     = diffDays(isAllDay(startStr) ? new Date(startStr + 'T00:00:00') : evDate);\n  \n    // skip if ended before today\n    if (endDate <= todayMidnight()) continue;\n    // skip if starts more than 5 days away\n    if (diff > 5) continue;\n  \n    if (diff <= 0) {\n      // ongoing today (started today or in the past but not yet ended)\n      todayEvents.push(ev);\n    } else {\n      const key = isAllDay(startStr) ? startStr : startStr.substring(0, 10);\n      if (!dayMap[key]) {\n        const diff1 = diffDays(new Date(key + 'T00:00:00'));\n        const\
-              \ label = diff1 === 1\n          ? 'Tomorrow'\n          : new Date(key + 'T00:00:00').toLocaleString('en-US', { weekday: 'long' });\n        dayMap[key] = { label, events: [] };\n      }\n      dayMap[key].events.push(ev);\n    }\n  }\n\n  // Today section\n  const todayEvHtml = todayEvents.length > 0\n    ? `<div style=\"margin-top:4px;display:flex;flex-direction:column;gap:5px;\">${todayEvents.map(renderEvent).join('')}</div>`\n    : `<div style=\"display:flex;align-items:center;justify-content:flex-start;gap:4px;color:rgba(255,255,255,0.65);font-size:11px;margin-top:8px;white-space:nowrap;\"><svg width=\"14\" height=\"14\" viewBox=\"3 1 18 22\" preserveAspectRatio=\"xMinYMid meet\" style=\"flex:none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M8 2v5M16 2v5\"/></svg>No events today</div>`;\n\n  // Upcoming day groups\n  const upcomingHtml = Object.keys(dayMap).sort().map(key\
-              \ => {\n    const group = dayMap[key];\n    return `\n      <div style=\"color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;letter-spacing:0.5px;margin-top:5px;margin-bottom:5px;\">${group.label}</div>\n      <div style=\"display:flex;flex-direction:column;gap:5px;\">${group.events.map(renderEvent).join('')}</div>`;\n  }).join('');\n\n  return `\n    <div style=\"max-height:100%;overflow:hidden;\">\n    <div style=\"color:${todayColor};font-size:15px;font-weight:600;letter-spacing:0.5px;margin-bottom:2px;\">${dayName}<span style=\"display:inline-block;width:5px;height:5px;border-radius:50%;background:${todayColor};margin-left:4px;vertical-align:top;\"></span></div>\n    <div style=\"color:white;font-size:40px;font-weight:300;line-height:1;\">${dayNum}</div>\n    ${todayEvHtml}\n    ${upcomingHtml}\n    </div>\n  `;\n]]]\n"
+            left: "[[[\n  const eventPink   = 'var(--ip-pink, #FF69B4)';\n  const todayColor  = '#FF453A';\n  const bgHighlight = 'rgba(255, 105, 180, 0.15)';\n\n  const now   = new Date();\n  const dayName = now.toLocaleString('en-US', { weekday: 'long' });\n  const dayNum  = now.getDate();\n\n  function startOfDay(d) {\n    return new Date(d.getFullYear(), d.getMonth(), d.getDate());\n  }\n  function todayMidnight() {\n    return startOfDay(now);\n  }\n  function diffDays(d) {\n    return Math.round((startOfDay(d) - todayMidnight()) / 86400000);\n  }\n  function isAllDay(startStr) {\n    // all-day: \"2025-04-01\" (no T), timed: \"2025-04-01T14:00:00+...\"\n    return startStr && !startStr.includes('T');\n  }\n  function fmtTime(str) {\n    return new Date(str).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });\n  }\n\n  const calIconSvg = `\n    <svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"1.5\" y=\"2.5\" width=\"7\" height=\"6\" rx=\"1\" fill=\"none\" stroke=\"#20191d\" stroke-width=\"0.9\"/>\n      <line x1=\"1.5\" y1=\"4.5\" x2=\"8.5\" y2=\"4.5\" stroke=\"#20191d\" stroke-width=\"0.9\"/>\n      <line x1=\"3\" y1=\"1.5\" x2=\"3\" y2=\"3.5\" stroke=\"#20191d\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n      <line x1=\"7\" y1=\"1.5\" x2=\"7\" y2=\"3.5\" stroke=\"#20191d\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n      <circle cx=\"3.5\" cy=\"6.5\" r=\"0.7\" fill=\"#20191d\"/>\n      <circle cx=\"5.5\" cy=\"6.5\" r=\"0.7\" fill=\"#20191d\"/>\n    </svg>`;\n\n  function renderEvent(ev) {\n    if (isAllDay(ev.start)) {\n      return `\n        <div style=\"display:flex;align-items:center;gap:5px;background:${bgHighlight};border-radius:20px;padding:2px 10px 2px 2px;\">\n          <div style=\"background:${eventPink};border-radius:25px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">${calIconSvg}</div>\n          <span style=\"color:${eventPink};font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${ev.summary}</span>\n        </div>`;\n    } else {\n      return `\n        <div style=\"display:flex;align-items:center;gap:6px;padding:2px 4px;\">\n          <div style=\"width:3px;height:24px;background:var(--ip-line, rgba(255,255,255,0.3));border-radius:2px;flex-shrink:0;align-self:center;\"></div>\n          <div style=\"flex:1;min-width:0;\">\n            <div style=\"color:var(--ip-text, white);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${ev.summary}</div>\n            <div style=\"color:var(--ip-muted, rgba(255,255,255,0.65));font-size:11px;white-space:nowrap;\">${fmtTime(ev.start)} – ${fmtTime(ev.end)}</div>\n          </div>\n        </div>`;\n    }\n  }\n\n  // ── Read events from sensor attribute ────────────────────────────────\n  const sensor = states['sensor.calendar_events'];\n  const allEvents = (sensor && sensor.attributes.events) ? sensor.attributes.events : [];\n\n  // Group into today vs upcoming days (within 5 days)\n  const todayEvents = [];\n  const dayMap = {}; // key: \"YYYY-MM-DD\" → { label, events[] }\n\n  for (const ev of allEvents) {\n    const startStr = ev.start;\n    const endStr   = ev.end;\n    const evDate   = new Date(startStr);\n    const endDate  = new Date(isAllDay(endStr) ? endStr + 'T00:00:00' : endStr);\n    const diff     = diffDays(isAllDay(startStr) ? new Date(startStr + 'T00:00:00') : evDate);\n  \n    // skip if ended before today\n    if (endDate <= todayMidnight()) continue;\n    // skip if starts more than 5 days away\n    if (diff > 5) continue;\n  \n    if (diff <= 0) {\n      // ongoing today (started today or in the past but not yet ended)\n      todayEvents.push(ev);\n    } else {\n      const key = isAllDay(startStr) ? startStr : startStr.substring(0, 10);\n      if (!dayMap[key]) {\n        const diff1 = diffDays(new Date(key + 'T00:00:00'));\n        const label = diff1 === 1\n          ? 'Tomorrow'\n          : new Date(key\
+              \ + 'T00:00:00').toLocaleString('en-US', { weekday: 'long' });\n        dayMap[key] = { label, events: [] };\n      }\n      dayMap[key].events.push(ev);\n    }\n  }\n\n  // Today section\n  const todayEvHtml = todayEvents.length > 0\n    ? `<div style=\"margin-top:4px;display:flex;flex-direction:column;gap:5px;\">${todayEvents.map(renderEvent).join('')}</div>`\n    : `<div style=\"display:flex;align-items:center;justify-content:flex-start;gap:4px;color:var(--ip-muted, rgba(255,255,255,0.65));font-size:11px;margin-top:8px;white-space:nowrap;\"><svg width=\"14\" height=\"14\" viewBox=\"3 1 18 22\" preserveAspectRatio=\"xMinYMid meet\" style=\"flex:none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M8 2v5M16 2v5\"/></svg>No events today</div>`;\n\n  // Upcoming day groups\n  const upcomingHtml = Object.keys(dayMap).sort().map(key => {\n    const group = dayMap[key];\n    return `\n      <div style=\"color:var(--ip-muted, rgba(255,255,255,0.65));font-size:10px;font-weight:600;letter-spacing:0.5px;margin-top:5px;margin-bottom:5px;\">${group.label}</div>\n      <div style=\"display:flex;flex-direction:column;gap:5px;\">${group.events.map(renderEvent).join('')}</div>`;\n  }).join('');\n\n  return `\n    <div style=\"max-height:100%;overflow:hidden;\">\n    <div style=\"color:${todayColor};font-size:15px;font-weight:600;letter-spacing:0.5px;margin-bottom:2px;\">${dayName}<span style=\"display:inline-block;width:5px;height:5px;border-radius:50%;background:${todayColor};margin-left:4px;vertical-align:top;\"></span></div>\n    <div style=\"color:var(--ip-text, white);font-size:40px;font-weight:300;line-height:1;\">${dayNum}</div>\n    ${todayEvHtml}\n    ${upcomingHtml}\n    </div>\n  `;\n]]]\n"
             right: |
               [[[
                 const now       = new Date();
@@ -593,14 +594,14 @@ views:
                 const daysInMonth    = new Date(year, month + 1, 0).getDate();
 
                 let t = `<div style="color:#FF453A;font-size:15px;font-weight:600;text-align:left;margin:0 0 6px 4px;letter-spacing:0.5px;">${monthName}</div>`;
-                t += `<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;margin-bottom:2px;">
+                t += `<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--ip-muted, rgba(255,255,255,0.65));font-size:10px;font-weight:600;margin-bottom:2px;">
                         <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>`;
                 t += `<div style="display:grid;grid-template-columns:repeat(7,1fr);flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);align-items:center;text-align:center;justify-items:center;">`;
                 for (let i = 0; i < firstDay; i++) t += `<span></span>`;
                 for (let d = 1; d <= daysInMonth; d++) {
                   const s = d === today
-                    ? 'background:#FF453A;color:white;border-radius:50%;font-weight:bold;box-shadow:0 0 8px rgba(255,69,58,0.7);position:relative;top:-1px;line-height:24px!important;'
-                    : 'color:white;';
+                    ? 'background:#FF453A;color:white;border-radius:50%;font-weight:bold;box-shadow:var(--ip-glow, 0 0 8px rgba(255,69,58,0.7));position:relative;top:-1px;line-height:24px!important;'
+                    : 'color:var(--ip-text, white);';
                   t += `<span style="font-size:11px;width:22px;height:22px;line-height:22px;display:block;${s}">${d}</span>`;
                 }
                 t += `</div>`;
@@ -615,19 +616,20 @@ views:
           show_icon: false
           styles:
             card:
-            - background: linear-gradient(150deg, rgba(168, 32, 62, 0.84) 0%, rgba(116, 24, 48, 0.84) 100%)
+            - background: var(--ip-card, linear-gradient(150deg, rgba(168, 32, 62, 0.84) 0%, rgba(116, 24, 48, 0.84) 100%))
             - padding: 13px 16px 17px 14px
             - border-radius: 24px
-            - border: 1px solid rgba(255, 190, 205, 0.10)
+            - border: 1px solid var(--ip-line, rgba(255, 190, 205, 0.10))
             - height: 100%
             - overflow: hidden
-            - box-shadow: inset 0 1px 1px rgba(255, 210, 220, 0.20), 0 8px 28px rgba(0, 0, 0, 0.24)
+            - box-shadow: var(--ip-shadow, inset 0 1px 1px rgba(255, 210, 220, 0.20), 0 8px 28px rgba(0, 0, 0, 0.24))
             - font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Roboto, sans-serif
-            - border-top-color: rgba(255, 190, 205, 0.34)
-            - border-left-color: rgba(255, 190, 205, 0.34)
-            - -webkit-backdrop-filter: blur(28px) saturate(190%)
-            - backdrop-filter: blur(28px) saturate(190%)
-            - text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22)
+            - border-top-color: var(--ip-line, rgba(255, 190, 205, 0.34))
+            - border-left-color: var(--ip-line, rgba(255, 190, 205, 0.34))
+            - -webkit-backdrop-filter: var(--ip-blur, blur(28px) saturate(190%))
+            - backdrop-filter: var(--ip-blur, blur(28px) saturate(190%))
+            - text-shadow: var(--ip-tshadow, 0 1px 3px rgba(0, 0, 0, 0.22))
+            - color: var(--ip-text, var(--primary-text-color))
             grid:
             - grid-template-areas: '"top" "bottom"'
             - grid-template-rows: minmax(0,1fr) auto
@@ -654,42 +656,42 @@ views:
                   const speaker = [dev.manufacturer, dev.model].filter(Boolean).join(' ') || entity.attributes.friendly_name;
                   return [speaker, room].filter(Boolean).join(' • ');
                 })();
-                const box = 'height:72px;width:72px;flex:none;border-radius:18px;border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 4px 12px rgba(90,0,20,0.25);';
+                const box = 'height:72px;width:72px;flex:none;border-radius:18px;border:1px solid var(--ip-line, rgba(255,255,255,0.28));box-shadow:var(--ip-shadow, inset 0 1px 0 rgba(255,255,255,0.3),0 4px 12px rgba(90,0,20,0.25));';
                 const ring = (r) => `<path d="M ${50 - r * 0.71} ${50 - r * 0.71} A ${r} ${r} 0 0 0 ${50 - r * 0.71} ${50 + r * 0.71} M ${50 + r * 0.71} ${50 - r * 0.71} A ${r} ${r} 0 0 1 ${50 + r * 0.71} ${50 + r * 0.71}"/>`;
                 const art = img
                   ? `<div style="${box}background:url('${img}') center/cover;"></div>`
-                  : `<div style="${box}position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,0.26),rgba(255,255,255,0.1));">
-                      <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,0.2);stroke-width:1.5;stroke-linecap:round;">${ring(29)}${ring(38)}${ring(46)}</svg>
-                      <ha-icon icon="mdi:music" style="--mdc-icon-size:36px;width:36px;height:36px;color:rgba(255,255,255,0.85);"></ha-icon>
+                  : `<div style="${box}position:relative;display:flex;align-items:center;justify-content:center;background:var(--ip-chip, linear-gradient(145deg,rgba(255,255,255,0.26),rgba(255,255,255,0.1)));">
+                      <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ip-line, rgba(255,255,255,0.2));stroke-width:1.5;stroke-linecap:round;">${ring(29)}${ring(38)}${ring(46)}</svg>
+                      <ha-icon icon="mdi:music" style="--mdc-icon-size:36px;width:36px;height:36px;color:var(--ip-muted, rgba(255,255,255,0.85));"></ha-icon>
                     </div>`;
                 return `
                   <div style="display:flex;align-items:center;position:relative;height:72px;">
                     ${art}
                     <div style="margin-left:16px;text-align:left;flex:1;min-width:0;">
-                      <div style="color:white;font-size:17px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${track}</div>
-                      <div style="color:rgba(255,255,255,0.65);font-size:11px;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${artist}</div>
+                      <div style="color:var(--ip-text, white);font-size:17px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${track}</div>
+                      <div style="color:var(--ip-muted, rgba(255,255,255,0.65));font-size:11px;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${artist}</div>
                     </div>
-                    <ha-icon icon="mdi:music" style="position:absolute;top:0;right:0;--mdc-icon-size:20px;width:20px;height:20px;color:rgba(255,255,255,0.8);"></ha-icon>
+                    <ha-icon icon="mdi:music" style="position:absolute;top:0;right:0;--mdc-icon-size:20px;width:20px;height:20px;color:var(--ip-muted, rgba(255,255,255,0.8));"></ha-icon>
                   </div>`;
               ]]]
             bottom: |-
               [[[
                 const isPlaying = entity.state === 'playing';
                 const vol = Math.round(entity.attributes.volume_level * 100) || 0;
-                const icon = (name, size, alpha) => `<ha-icon icon="${name}" style="--mdc-icon-size:${size}px;width:${size}px;height:${size}px;color:rgba(255,255,255,${alpha});"></ha-icon>`;
+                const icon = (name, size, alpha) => `<ha-icon icon="${name}" style="--mdc-icon-size:${size}px;width:${size}px;height:${size}px;color:var(--ip-text, rgba(255,255,255,${alpha}));"></ha-icon>`;
                 // a tappable wrapper that calls a media_player action on this card's speaker
                 const act = (service, label, html, style = 'padding:10px;margin:-10px;') => `<span role="button" tabindex="0" aria-label="${label}" onpointerdown="event.stopPropagation()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()" onkeyup="event.stopPropagation()" onclick="event.stopPropagation();document.querySelector('home-assistant').hass.callService('media_player','${service}',{entity_id:'${entity.entity_id}'})" style="display:flex;cursor:pointer;${style}">${html}</span>`;
                 return `
                   <div style="display:flex;flex-direction:column;gap:6px;">
                     <div style="display:flex;justify-content:space-around;align-items:center;padding:0 24px;">
                       ${act('media_previous_track', 'Previous', icon('mdi:rewind', 24, 0.8), 'padding:10px;margin:-10px auto;')}
-                      ${act('media_play_pause', 'Play or pause', `<div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);">${icon(isPlaying ? 'mdi:pause' : 'mdi:play', 22, 1)}</div>`, '')}
+                      ${act('media_play_pause', 'Play or pause', `<div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ip-chip, rgba(255,255,255,0.18));border:1px solid var(--ip-line, rgba(255,255,255,0.25));">${icon(isPlaying ? 'mdi:pause' : 'mdi:play', 22, 1)}</div>`, '')}
                       ${act('media_next_track', 'Next', icon('mdi:fast-forward', 24, 0.8), 'padding:10px;margin:-10px auto;')}
                     </div>
                     <div style="display:flex;align-items:center;gap:12px;">
                       ${act('volume_down', 'Volume down', icon('mdi:volume-off', 17, 0.7))}
-                      <div style="flex:1;height:7px;background:rgba(255,255,255,0.25);border-radius:4px;">
-                        <div style="width:${vol}%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.8),#fff);border-radius:4px;box-shadow:0 0 6px rgba(255,255,255,0.6);"></div>
+                      <div style="flex:1;height:7px;background:var(--ip-track, rgba(255,255,255,0.25));border-radius:4px;">
+                        <div style="width:${vol}%;height:100%;background:var(--ip-text, linear-gradient(90deg,rgba(255,255,255,0.8),#fff));border-radius:4px;box-shadow:var(--ip-glow, 0 0 6px rgba(255,255,255,0.6));"></div>
                       </div>
                       ${act('volume_up', 'Volume up', icon('mdi:volume-high', 17, 0.85))}
                     </div>

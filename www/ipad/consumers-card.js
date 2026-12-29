@@ -12,18 +12,18 @@ const GROUPS = [
   ['other', 'Other', '#8e8e93', []],
 ];
 // List tiles keep the original card's icons and colours; the ring uses the group colours.
-const BLUE = 'linear-gradient(to bottom,#18bcf2,#0095c6)';
-const GREY = 'linear-gradient(135deg,#d1d1d6,#8a8a8e 45%,#48484a)';
+const BLUE = 'var(--ip-tile-blue,linear-gradient(to bottom,#18bcf2,#0095c6))';
+const GREY = 'var(--ip-tile-grey,linear-gradient(135deg,#d1d1d6,#8a8a8e 45%,#48484a))';
 // [labels, icon background, picture, bar colour]
 const STYLES = [
-  [['meter_tv'], 'linear-gradient(135deg,#313131,#121212)', '', '#d1d1d6'],
+  [['meter_tv'], 'var(--ip-tile-tv,linear-gradient(135deg,#313131,#121212))', '', '#d1d1d6'],
   [['meter_appliance', 'meter_fridge'], GREY, '', '#aeaeb2'],
   [['meter_computer', 'meter_server'], BLUE, '', '#18bcf2'],
-  [['meter_ac'], 'linear-gradient(135deg,#64d2ff,#ff9f0a)', '', '#64d2ff'],
-  [['meter_vacuum'], 'linear-gradient(135deg,#141414,#0a0a0a)', '', '#d0a878'],
-  [['meter_mosqitos'], 'linear-gradient(135deg,#ff2d55,#af002d)', '', '#ff2d55'],
+  [['meter_ac'], 'var(--ip-tile-ac,linear-gradient(135deg,#64d2ff,#ff9f0a))', '', '#64d2ff'],
+  [['meter_vacuum'], 'var(--ip-tile-vacuum,linear-gradient(135deg,#141414,#0a0a0a))', '', '#d0a878'],
+  [['meter_mosqitos'], 'var(--ip-tile-red,linear-gradient(135deg,#ff2d55,#af002d))', '', '#ff2d55'],
 ];
-const PLAIN = [[], 'rgba(255,255,255,.1)', '', '#8e8e93'];
+const PLAIN = [[], 'var(--ip-tile-plain,rgba(255,255,255,.1))', '', '#8e8e93'];
 const R = 50;
 const C = 2 * Math.PI * R;
 
@@ -39,15 +39,15 @@ class IpadConsumersCard extends HTMLElement {
       /* inline by default, which pushes the icon off centre in its box */
       ha-state-icon{display:flex}
       :host{display:block;height:var(--ipad-h,auto)}
-      .card{box-sizing:border-box;height:var(--ipad-h,420px);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:5px 10px 8px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.26);border-left-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.22);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
+      .card{box-sizing:border-box;height:var(--ipad-h,420px);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:5px 10px 8px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid var(--ip-line,rgba(255,255,255,.08));border-top-color:var(--ip-line,rgba(255,255,255,.26));border-left-color:var(--ip-line,rgba(255,255,255,.26));box-shadow:var(--ip-shadow,inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22));text-shadow:var(--ip-tshadow,0 1px 3px rgba(0,0,0,.22));color:var(--ip-text,#fff);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
       header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 4px 10px}
       h2{margin:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .tabs{flex:none;display:flex;padding:2px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+      .tabs{flex:none;display:flex;padding:2px;border-radius:18px;background:var(--ip-seg,rgba(0,0,0,.22));border:1px solid var(--ip-line,rgba(255,255,255,.08))}
       button{border:0;background:none;color:inherit;font-family:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
       /* 30px to look compact, 44px to touch */
-      .tabs button{position:relative;height:30px;padding:0 13px;border-radius:15px;color:rgba(255,255,255,.65);font-size:12px;font-weight:500}
+      .tabs button{position:relative;height:30px;padding:0 13px;border-radius:15px;color:var(--ip-muted,rgba(255,255,255,.65));font-size:12px;font-weight:500}
       .tabs button::after{content:"";position:absolute;inset:-7px 0}
-      .tabs button[aria-selected=true]{background:#f2f2f7;color:#14141c}
+      .tabs button[aria-selected=true]{background:var(--ip-sel-bg,#f2f2f7);color:var(--ip-sel-fg,#14141c)}
       .body{flex:1;min-height:0;display:flex;gap:10px;padding-top:8px;margin-right:-6px}
       .side{flex:none;width:45%;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:6px}
       .ring{position:relative;flex:0 1 189px;min-height:0;width:90%;max-width:189px;align-self:center}
@@ -55,21 +55,21 @@ class IpadConsumersCard extends HTMLElement {
       circle{fill:none;stroke-width:13;cursor:pointer}
       .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
       .mid b{font-size:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-      .mid small{font-size:11px;color:rgba(255,255,255,.65)}
+      .mid small{font-size:11px;color:var(--ip-muted,rgba(255,255,255,.65))}
       .legend{flex:none;display:grid;grid-template-columns:1fr 1fr}
-      .legend button{display:flex;align-items:center;gap:5px;height:28px;padding:0 2px;font-size:11px;color:rgba(255,255,255,.65);text-align:left;white-space:nowrap}
+      .legend button{display:flex;align-items:center;gap:5px;height:28px;padding:0 2px;font-size:11px;color:var(--ip-muted,rgba(255,255,255,.65));text-align:left;white-space:nowrap}
       .legend i{width:8px;height:8px;border-radius:50%;flex:none}
       .dim{opacity:.3}
       ul{list-style:none;margin:0 0 10px;padding:0 10px 0 0;flex:1;min-width:0;min-height:0;overflow-y:auto}
-      ul::-webkit-scrollbar{width:4px}ul::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
+      ul::-webkit-scrollbar{width:4px}ul::-webkit-scrollbar-thumb{background:var(--ip-thumb,rgba(255,255,255,.2));border-radius:2px}
       li{cursor:pointer;touch-action:manipulation;position:relative;display:grid;grid-template-columns:27px minmax(0,1fr) auto 28px;align-items:center;gap:7px;height:42px;font-size:13px;font-weight:500}
       /* the separator doubles as the device's share, in its ring colour */
-      li:active{background:rgba(255,255,255,.06)}
-      li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--c) var(--s),rgba(255,255,255,.12) var(--s))}
-      .i{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;--mdc-icon-size:16px;color:#fff;box-shadow:inset .5px .5px 0 rgba(255,255,255,.4),0 2px 4px rgba(0,0,0,.4)}
+      li:active{background:var(--ip-inner,rgba(255,255,255,.06))}
+      li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--c) var(--s),var(--ip-track,rgba(255,255,255,.12)) var(--s))}
+      .i{width:27px;height:27px;border-radius:7px;display:grid;place-items:center;--mdc-icon-size:16px;color:#fff;box-shadow:var(--ip-tile-shadow,inset .5px .5px 0 rgba(255,255,255,.4),0 2px 4px rgba(0,0,0,.4))}
       .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .v,.p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-      .p{color:rgba(255,255,255,.65);font-size:11px;font-weight:400}
+      .p{color:var(--ip-muted,rgba(255,255,255,.65));font-size:11px;font-weight:400}
     </style>
     <div class="card">
       <header><h2>Power Use</h2>
@@ -194,7 +194,7 @@ class IpadConsumersCard extends HTMLElement {
 
     let offset = 0;
     const gap = totals.length > 1 ? 2.5 : 0;
-    root.querySelector('svg').innerHTML = '<circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.08)"></circle>' + totals.map((g) => {
+    root.querySelector('svg').innerHTML = '<circle cx="60" cy="60" r="50" style="stroke:var(--ip-track,rgba(255,255,255,.08))"></circle>' + totals.map((g) => {
       const length = (g.value / sum) * C;
       const slice = `<circle cx="60" cy="60" r="${R}" data-group="${g.id}" class="${picked && picked !== g ? 'dim' : ''}" stroke="${g.color}" stroke-dasharray="${Math.max(1, length - gap)} ${C}" stroke-dashoffset="${-offset}"></circle>`;
       offset += length;

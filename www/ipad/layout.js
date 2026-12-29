@@ -15,12 +15,41 @@ const MOONS = {
   waning_gibbous: 'waning-gibbous', last_quarter: 'last-quarter', waning_crescent: 'waning-crescent',
 };
 
+// Card styles. 'weather' sets nothing, so each card keeps its own look (the fallback in every var()).
+// 'light' and 'dark' are flat: no gradients or glows. Each device remembers its own choice.
+const STYLE_KEY = 'ipad-style';
+const FLAT = {
+  '--glass-blur': 'none', '--ip-blur': 'none', '--ip-shadow': 'none', '--ip-tshadow': 'none', '--ip-glow': 'none',
+  '--ip-tile-shadow': 'none', '--ip-tile-tv': '#2b2d31', '--ip-tile-grey': '#8a8a8e', '--ip-tile-blue': '#0a9bd1',
+  '--ip-tile-ac': '#3aa7d9', '--ip-tile-vacuum': '#141414', '--ip-tile-red': '#d9264f',
+};
+const flat = (bg, card, line, inner, chip, text, muted, extra) => ({
+  bg,
+  vars: {
+    ...FLAT, '--glass-fill': card, '--ip-card': card, '--ip-panel': card, '--ip-line': line, '--ip-inner': inner, '--ip-chip': chip,
+    '--ip-text': text, '--ip-muted': muted, '--ip-icon': muted, '--ip-seg': inner, '--ip-track': chip, '--ip-thumb': chip,
+    '--ip-sel-bg': text, '--ip-sel-fg': card, ...extra,
+  },
+});
+const THEMES = {
+  light: flat('#eceef1', '#ffffff', '#e2e4e9', '#f4f5f7', '#e8eaee', '#15171c', '#676c77', {
+    // darker status colours, readable on white
+    '--ip-amber': '168,112,0', '--ip-orange': '194,86,0', '--ip-cyan': '2,119,189', '--ip-ok': '#1a8a45', '--ip-warn': '#a86f00',
+    '--ip-bad': '#c62828', '--ip-pink': '#c2185b', '--ip-alert-yellow': '#d99a00', '--ip-tile-plain': '#8e8e93',
+    // the white weather icons are swapped for grey ones
+    '--ip-wx-white': 'none', '--ip-wx-light': 'inline',
+  }),
+  dark: flat('#0e0f11', '#17181b', '#27292e', '#1f2125', '#2c2e33', '#f1f1f3', '#93959d', { '--ip-tile-plain': '#45474e' }),
+};
+const THEME_VARS = [...new Set([...Object.values(THEMES).flatMap((t) => Object.keys(t.vars)), '--glass-fill'])];
+
 // Full-screen grid: top bar, then 40/30/30 columns over two rows. The page itself does not scroll.
 class IpadLayout extends HTMLElement {
   setConfig(config) {
     if (!Array.isArray(config.cards)) throw new Error('cards is required');
     this._config = config;
     this._cards = [];
+    if (!this.shadowRoot) this.addEventListener('ipad-style', (e) => this._applyStyle(e.detail));
     const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>
       :host{display:block}
@@ -34,8 +63,22 @@ class IpadLayout extends HTMLElement {
       /* Phones, up to an iPhone Pro Max: one column in each card's phone order, no card taller than 410px. */
       @media (max-width:500px){.stack{display:contents}.cell{order:var(--phone-order,0);--ipad-max:410px;--weather-h:auto;--weather-daily-pad:10px 0 0;--weather-row-pad:3px}.cell:empty{display:none}}
     </style><div class="sky"><img class="moon" alt="" hidden></div><div class="grid"></div>`;
-    if (new URLSearchParams(window.location.search).get('blur') === 'off') this.style.setProperty('--glass-blur', 'none');
+    this._applyStyle(localStorage.getItem(STYLE_KEY));
     this._build();
+  }
+
+  // The top bar's selector sends 'ipad-style'; anything unknown means the weather look.
+  _applyStyle(style) {
+    const theme = THEMES[style];
+    this._theme = theme;
+    THEME_VARS.forEach((name) => this.style.removeProperty(name));
+    Object.entries(theme?.vars || {}).forEach(([name, value]) => this.style.setProperty(name, value));
+    const sky = this.shadowRoot.querySelector('.sky');
+    sky.style.backgroundImage = theme ? 'none' : '';
+    sky.style.backgroundColor = theme ? theme.bg : '';
+    sky.querySelector('.moon').hidden = true;
+    delete sky.dataset.sky; // repaint
+    if (this._hass) this._paintSky(this._hass);
   }
 
   async _build() {
@@ -82,7 +125,7 @@ class IpadLayout extends HTMLElement {
 
   _paintSky(hass) {
     const el = this.shadowRoot?.querySelector('.sky');
-    if (!el) return;
+    if (!el || this._theme) return;
     const query = new URLSearchParams(window.location.search);
     const asked = (key, allowed, fallback) => (allowed.includes(query.get(key)) ? query.get(key) : fallback);
     const { elevation = -90, rising } = hass.states['sun.sun']?.attributes || {};
