@@ -89,12 +89,7 @@ Add one sensor per league you want, with team `*`. Each one gets its own tab, na
 
 ## Setup
 
-1. Copy `www/ipad` and `www/weather_icons` into your `/config/www/`.
-2. Settings > Dashboards > Resources. Add each of these as a **JavaScript module**: `/local/ipad/layout.js`, `/local/ipad/top-bar.js`, `/local/ipad/bottom-bar.js`, `/local/ipad/rooms-card.js`, `/local/ipad/consumers-card.js`, `/local/ipad/sports-card.js`, `/local/ipad/health-card.js`.
-3. Create a new dashboard, open the raw configuration editor and paste `dashboard.yaml`.
-4. Change the settings below to yours.
-5. Label your entities and give them areas.
-6. Open it on the tablet. After changing a card file, add or raise `?v=2` on its resource address so the browser loads the new copy.
+Follow the [install guide](INSTALL.md). The settings and labels it refers to are below.
 
 ### Settings in `dashboard.yaml`
 
