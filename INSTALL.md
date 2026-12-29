@@ -4,6 +4,8 @@ Step by step, from a working Home Assistant to the dashboard on your tablet. Rea
 
 ## 1. Add the components
 
+The full list, with what is required and what is optional, is under [Requirements](README.md#requirements).
+
 In HACS, install **button-card**, **PirateWeather**, and if you want them **card-mod**, **kiosk-mode** and **Team Tracker**. Restart Home Assistant when HACS asks.
 
 In Settings > Devices & services, add:

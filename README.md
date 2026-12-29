@@ -19,28 +19,30 @@ A lightweight, iOS-style wall dashboard. Built for a 2018 iPad Pro 12.9": top ba
 
 Home Assistant with areas and labels set up.
 
-From HACS:
+**Required**
 
-| Component | Used for |
-|---|---|
-| [button-card](https://github.com/custom-cards/button-card) | weather, calendar and speaker cards |
-| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | weather card layout |
-| [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) (optional) | hides the header on the tablet |
-| PirateWeather | weather card. It needs the forecast sensors, see below |
-| [Team Tracker](https://github.com/vasqued2/ha-teamtracker) (optional) | Game Day |
+| Name | Type | Used for |
+|---|---|---|
+| [PirateWeather](https://github.com/Pirate-Weather/pirate-weather-ha) | integration, HACS (free API key) | weather card and the background's weather. Needs the forecast sensors below |
+| [button-card](https://github.com/custom-cards/button-card) | card, HACS | weather, calendar and speaker cards |
+| Sun | built-in integration | time of day in the background |
 
-Integrations built into Home Assistant:
+**Optional.** Without one of these, that part stays empty, shows dashes or is left out.
 
-| Integration | Used for |
-|---|---|
-| Sun, Moon | background and moon |
-| Glances (optional) | System card, server readings |
-| Backup (optional) | last backup |
-| Speedtest.net (optional, turn polling off) | speed test tile |
-| UPnP/IGD (optional) | internet status and live traffic |
-| Vodafone Station (optional) | router readings, Wi-Fi, guest network, connected devices |
-
-A part whose integration is missing shows dashes or stays empty.
+| Name | Type | Used for |
+|---|---|---|
+| [Team Tracker](https://github.com/vasqued2/ha-teamtracker) | integration, HACS | Game Day |
+| Moon | built-in integration | moon in the background |
+| A calendar (CalDAV, Google, Local Calendar and so on) | built-in integration | calendar events, through the sensor below |
+| A media player | any integration | speaker card |
+| Glances | built-in integration, plus the Glances server | System card: CPU, memory, temperature, disk |
+| Backup | built-in integration | System card: last backup |
+| Speedtest.net | built-in integration (turn polling off) | System card: speed test |
+| UPnP/IGD | built-in integration | System card: internet status and live traffic |
+| Vodafone Station | built-in integration | System card: router, Wi-Fi, guest network, connected devices |
+| [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) | frontend add-on, HACS | hides the header on the tablet |
+| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | frontend add-on, HACS | weather card layout |
+| Samba NAS and Advanced SSH & Web Terminal | apps | only for the external drive script |
 
 ### PirateWeather sensors
 
