@@ -4,7 +4,7 @@
 
 A lightweight, iOS-style wall dashboard. Built for iPad, ideally 12.9": top bar, three columns (40/30/30), bottom bar, no page scroll. Plain JavaScript cards, no build step.
 
-Made for tablets, and it works on phones too. On screens up to 500px wide the cards stack in one scrolling column, none taller than 410px. Set their order with `phone:` in `dashboard.yaml`, and use `phone_hide_pressure` on the Home card to leave out pressure readings for chosen areas.
+Made for tablets, and it works on phones too. On a phone held upright (screens up to 500px wide) the cards stack in one scrolling column, none taller than 410px. Set their order with `phone:` in `dashboard.yaml`, and use `phone_hide_pressure` on the Home card to leave out pressure readings for chosen areas. A phone held sideways gets the iPad layout, which is cramped there.
 
 - **Home:** one box per area, with readings, open doors, plants and switches
 - **Power Use:** current, today and month, split by device group
@@ -111,6 +111,8 @@ Follow the [install guide](INSTALL.md). The settings and labels it refers to are
 | Calendar | `entity` | `sensor.calendar_events` |
 | System | `drive_entity` | external drive sensor, see below. Remove the line to hide that section |
 | System | `cabinet` | `area` and `name` of a server cabinet with sensors. Remove to hide |
+| Layout, on each card entry | `phone` | position in the single column on phones, lowest first |
+| Home | `phone_hide_pressure` | list of area IDs (such as `server`, not the area name) whose pressure reading is left out on phones |
 | Layout, optional | `weather_entity`, `moon_entity` | only if the automatic choice for the background is wrong |
 
 The top bar shows every person that is not hidden, with the icon set on the person.

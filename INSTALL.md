@@ -83,4 +83,4 @@ Start with one room: give a lamp the `lights` label and a temperature sensor the
 | Calendar says no events | `sensor.calendar_events` exists, and your calendars are not hidden |
 | System card shows dashes | That integration is not installed, or you are not an admin (router device list) |
 | Game Day says to add a league | A Team Tracker sensor with team `*` |
-| Old version still showing after an update | Raise `?v=2` to `?v=3` on the resource address |
+| Old version still showing after an update | Add `?v=2` to the end of the resource address, and raise the number after each later update |
