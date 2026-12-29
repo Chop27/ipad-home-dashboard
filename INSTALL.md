@@ -53,7 +53,7 @@ Add the [calendar block](README.md#calendar-sensor) to `configuration.yaml` and 
 
 In the same editor, change the [settings](README.md#settings-in-dashboardyaml):
 
-- the top bar `alerts`, or delete them
+- the top bar `alerts`, or delete them. To build them, see [appliance alerts](CARDS.md#dishwasher-and-washing-machine-alerts) and the [watering reminder](CARDS.md#watering-reminder)
 - `weather.pirateweather` and `media_player.living_room`, if yours have other names
 - `drive_entity` and `cabinet`, or delete those lines
 
@@ -64,6 +64,8 @@ Then add one Team Tracker sensor per league, with team `*`.
 1. Settings > Areas: create your rooms, give each an icon, and drag them into the order you want.
 2. Settings > Labels: create the [labels](README.md#labels).
 3. Settings > Devices & services > Entities: select entities, then add labels and areas.
+
+More detail: [setting up your rooms](CARDS.md#setting-up-your-rooms) and [setting up power](CARDS.md#setting-up-power).
 
 Start with one room: give a lamp the `lights` label and a temperature sensor the `thermometer` label. The room appears on the dashboard by itself.
 

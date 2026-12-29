@@ -52,6 +52,20 @@ Home Assistant with areas and labels set up.
 | [card-mod](https://github.com/thomasloven/lovelace-card-mod) | frontend add-on, HACS | weather card layout |
 | Samba NAS and Advanced SSH & Web Terminal | apps | only for the external drive script |
 
+### What I use
+
+None of these brands is required. Any device works if Home Assistant gives you the entity and you label it.
+
+| For | Mine |
+|---|---|
+| Plugs and power meters | Tapo, Shelly |
+| Lights | Shelly, Philips Hue, IKEA Tradfri |
+| Temperature sensors | Sonoff, ESP32 |
+| Door and window sensors | Aqara, Sonoff |
+| Soil moisture | cheap sensors from AliExpress |
+| Air conditioning | Midea AC LAN |
+| Speaker | Apple HomePod mini |
+
 ### PirateWeather sensors
 
 The weather card reads sensors named after your weather entity (`weather.pirateweather` gives `sensor.pirateweather_...`). Enable them in the PirateWeather options:
