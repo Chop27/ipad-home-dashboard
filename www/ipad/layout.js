@@ -31,6 +31,8 @@ class IpadLayout extends HTMLElement {
       .cell{min-width:0;min-height:0;--ipad-h:100%}
       .stack{display:flex;flex-direction:column;gap:12px}
       @media (max-width:900px){.grid{display:flex;flex-direction:column;height:auto!important}.cell{--ipad-h:auto;flex:none!important}}
+      /* Phones, up to an iPhone Pro Max: one column in each card's phone order, no card taller than 410px. */
+      @media (max-width:500px){.stack{display:contents}.cell{order:var(--phone-order,0);--ipad-max:410px;--weather-h:auto;--weather-daily-pad:10px 0 0;--weather-row-pad:3px}.cell:empty{display:none}}
     </style><div class="sky"><img class="moon" alt="" hidden></div><div class="grid"></div>`;
     if (new URLSearchParams(window.location.search).get('blur') === 'off') this.style.setProperty('--glass-blur', 'none');
     this._build();
@@ -48,10 +50,13 @@ class IpadLayout extends HTMLElement {
     const slots = this._config.cards.flatMap((conf) => {
       const outer = cell(grid);
       outer.style.gridArea = conf.area;
+      const order = (el, entry) => { if (entry.phone != null) el.style.setProperty('--phone-order', entry.phone); };
+      order(outer, conf);
       if (!conf.stack) return [{ holder: outer, card: conf.card, stretch: outer.style.gridRowStart !== '1' }];
       outer.classList.add('stack');
-      return conf.stack.map(({ card, size }) => {
+      return conf.stack.map(({ card, size, phone }) => {
         const holder = cell(outer);
+        order(holder, { phone });
         holder.style.flex = `${size} 1 0`;
         // An entry without a card keeps that share of the column free.
         return { holder, card, stretch: true };

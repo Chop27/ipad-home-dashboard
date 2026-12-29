@@ -14,7 +14,7 @@ class IpadRoomsCard extends HTMLElement {
       /* inline by default, which pushes the icon off centre in its box */
       ha-state-icon{display:flex}
       :host{display:block;height:var(--ipad-h,auto)}
-      .card{box-sizing:border-box;height:var(--ipad-h,auto);display:flex;flex-direction:column;padding:6px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.26);border-left-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.22);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
+      .card{box-sizing:border-box;height:var(--ipad-h,auto);max-height:var(--ipad-max,none);display:flex;flex-direction:column;padding:6px 10px 10px;border-radius:24px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.26);border-left-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.22);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',var(--ha-font-family-body,Roboto),sans-serif}
       h2{margin:0;padding:8px 10px;font-size:15px;font-weight:600}
       .list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0 -6px 6px 0;padding-right:10px}
       .list::-webkit-scrollbar{width:4px}.list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
@@ -40,6 +40,8 @@ class IpadRoomsCard extends HTMLElement {
       /* dry plant */
       .sensor.low{background:rgba(229,57,53,.2);color:#ff6b68}
       .off{opacity:.35}
+      /* card option phone_hide_pressure: areas whose pressure reading is left out on phones */
+      @media (max-width:500px){.phone-hide{display:none}}
     </style>
     <div class="card"><h2>Home</h2><div class="list"></div></div>`;
     const list = root.querySelector('.list');
@@ -194,10 +196,14 @@ class IpadRoomsCard extends HTMLElement {
         const p = el(id ? 'button' : 'span', 'pill', text);
         if (id) { p.type = 'button'; p.dataset.entity = id; }
         top.appendChild(p);
+        return p;
       };
       if (num(r.temp) === num(r.temp)) pill(r.temp, `${num(r.temp).toFixed(1)} °C`);
       if (num(r.humidity) === num(r.humidity)) pill(r.humidity, `${Math.round(num(r.humidity))}%`);
-      if (num(r.pressure) === num(r.pressure)) pill(r.pressure, `${Math.round(num(r.pressure))} ${states[r.pressure].attributes.unit_of_measurement}`);
+      if (num(r.pressure) === num(r.pressure)) {
+        const p = pill(r.pressure, `${Math.round(num(r.pressure))} ${states[r.pressure].attributes.unit_of_measurement}`);
+        if (this._config.phone_hide_pressure?.includes(r.area)) p.classList.add('phone-hide');
+      }
       // watts open the room's total sensor, or the meter when there is only one
       if (r.meters.length) pill(states[r.power] ? r.power : r.meters.length === 1 ? r.meters[0] : null, `${Math.round(r.meters.reduce((sum, id) => sum + (num(id) || 0), 0))} W`);
       room.appendChild(top);

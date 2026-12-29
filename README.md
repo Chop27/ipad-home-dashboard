@@ -4,6 +4,8 @@
 
 A lightweight, iOS-style wall dashboard. Built for iPad, ideally 12.9": top bar, three columns (40/30/30), bottom bar, no page scroll. Plain JavaScript cards, no build step.
 
+Made for tablets, and it works on phones too. On screens up to 500px wide the cards stack in one scrolling column, none taller than 410px. Set their order with `phone:` in `dashboard.yaml`, and use `phone_hide_pressure` on the Home card to leave out pressure readings for chosen areas.
+
 - **Home:** one box per area, with readings, open doors, plants and switches
 - **Power Use:** current, today and month, split by device group
 - **Weather, calendar, speaker** cards

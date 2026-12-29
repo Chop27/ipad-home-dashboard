@@ -2,7 +2,7 @@ button_card_templates:
   dynamic_weather_card:
     styles:
       card:
-      - height: 380px
+      - height: var(--weather-h, 380px)
       - padding: 10px 15px
       - background: var(--glass-fill, rgba(255, 255, 255, 0.08))
       - border-radius: 24px
@@ -71,6 +71,7 @@ views:
           color: red
           dismiss: true
     - area: 2 / 2
+      phone: 2
       card:
         type: custom:button-card
         template: dynamic_weather_card
@@ -439,7 +440,7 @@ views:
                 - background: none
                 - border: none
                 - border-radius: 0
-                - padding: 0
+                - padding: var(--weather-daily-pad, 0)
                 - margin: 0
               custom_fields:
                 i: |
@@ -497,7 +498,7 @@ views:
                       const position = width < 100 ? left / (100 - width) * 100 : 0;
                       bar = `<div style="position: absolute; left: ${left}%; width: ${width}%; height: 100%; background: linear-gradient(90deg, ${gradient}); background-size: ${(10000 / width).toFixed(2)}% 100%; background-position: ${position.toFixed(2)}% 0%; border-radius: 4px;"></div>`;
                     }
-                    return `<div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 0; font-size: ${size}px; font-weight: 500; color: ${variables.colors.text}; width: 100%;">
+                    return `<div style="display: flex; align-items: center; justify-content: space-between; padding: var(--weather-row-pad, 4px) 0; font-size: ${size}px; font-weight: 500; color: ${variables.colors.text}; width: 100%;">
                               <div style="width: 30px; padding-left: 5px; text-align: left;">${day}</div>
                               <div style="flex: none; width: 46px; display: flex; justify-content: center;">${variables.icon(row.sky, variables.sizes.icon_day)}</div>
                               <div style="display: flex; flex: 1; min-width: 0; align-items: center;">
@@ -516,17 +517,22 @@ views:
           card:
           - height: 100%
     - area: 4 / 1 / 5 / 4
+      phone: 8
       card:
         type: custom:ipad-bottom-bar
     - area: 2 / 1 / 4 / 2
       stack:
       - card:
           type: custom:ipad-rooms-card
+          phone_hide_pressure: [server]
         size: 6
+        phone: 3
       - card:
           type: custom:ipad-consumers-card
         size: 4
+        phone: 4
     - area: 3 / 2
+      phone: 5
       card:
         type: custom:ipad-sports-card
     - area: 2 / 3
@@ -601,6 +607,7 @@ views:
                 return `<div style="height:100%;box-sizing:border-box;padding:0 0 5px 6px;display:flex;flex-direction:column;">${t}</div>`;
               ]]]
         size: 1
+        phone: 1
       - card:
           type: custom:button-card
           entity: media_player.living_room
@@ -687,7 +694,9 @@ views:
                   </div>`;
               ]]]
         size: 1
+        phone: 7
     - area: 3 / 3
+      phone: 6
       card:
         type: custom:ipad-health-card
         cabinet:

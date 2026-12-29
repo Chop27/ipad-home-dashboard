@@ -25,6 +25,14 @@ class IpadTopBar extends HTMLElement {
       b{display:block;font-size:13px;font-weight:500;line-height:16px;white-space:nowrap}
       small{display:block;font-size:11px;line-height:14px;color:rgba(255,255,255,.65);white-space:nowrap}
       .clock{font-size:38px;line-height:42px;font-weight:400;font-variant-numeric:tabular-nums}
+      /* Phones: menu and clock, then who is home, then notifications. */
+      @media (max-width:500px){
+        .bar{flex-wrap:wrap;justify-content:space-between;row-gap:8px}
+        .chips{order:1;flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr}
+        .chips:empty{display:none}
+        .chips button{width:auto;min-width:0}
+        .chips button.person+button:not(.person){grid-column-start:1}
+      }
     </style>
     <div class="bar"><button type="button" class="menu" aria-label="Show or hide the sidebar"><ha-icon icon="mdi:menu"></ha-icon></button><div class="chips"></div><div class="when"><div class="date"></div><div class="clock"></div></div></div>`;
     // Docks or hides Home Assistant's sidebar (remembered per device). On narrow screens it is a drawer, so open that.

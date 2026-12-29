@@ -44,6 +44,14 @@ class IpadBottomBar extends HTMLElement {
       div.row{cursor:default}
       .off{opacity:.4}
       @media (max-width:600px){.rows{grid-template-columns:1fr}.bar{flex-wrap:wrap}}
+      /* Phones: all three on one line. */
+      @media (max-width:500px){
+        .bar{flex-wrap:nowrap;gap:6px}
+        .pill{flex:1 1 auto;width:auto;min-width:0;gap:6px;padding:0 6px 0 4px}
+        .pill .i{width:30px;height:30px;--mdc-icon-size:18px}
+        .pill b{font-size:12px}
+        .pill small{font-size:10px}
+      }
     </style>
     <div class="bar"></div>
     <div class="shade" hidden><div class="panel"><header><span></span><button type="button" class="x" aria-label="Close"><ha-icon icon="mdi:close"></ha-icon></button></header><div class="rows"></div></div></div>`;
