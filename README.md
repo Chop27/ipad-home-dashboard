@@ -2,7 +2,7 @@
 
 ![The whole dashboard on a clear night](docs/images/dashboard.png)
 
-A lightweight, iOS-style wall dashboard. Built for a 2018 iPad Pro 12.9": top bar, three columns (40/30/30), bottom bar, no page scroll. Plain JavaScript cards, no build step.
+A lightweight, iOS-style wall dashboard. Built for iPad, ideally 12.9": top bar, three columns (40/30/30), bottom bar, no page scroll. Plain JavaScript cards, no build step.
 
 - **Home:** one box per area, with readings, open doors, plants and switches
 - **Power Use:** current, today and month, split by device group
