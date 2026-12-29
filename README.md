@@ -9,6 +9,8 @@ A lightweight, iOS-style wall dashboard. Built for a 2018 iPad Pro 12.9": top ba
 - **System:** server, external drive, cabinet sensors, router, speed test, guest Wi-Fi
 - A sky background that follows the sun, the weather and the moon phase
 
+[Install guide](INSTALL.md) · [The cards and where their data comes from](CARDS.md)
+
 ## Disclaimer
 
 - The look is iOS-style. This project is not affiliated with, endorsed by or sponsored by Apple.
