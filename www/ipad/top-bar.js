@@ -26,8 +26,8 @@ class IpadTopBar extends HTMLElement {
       .date{font-size:16px;line-height:20px;color:var(--ip-muted,rgba(255,255,255,.65))}
       .chips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
       button{display:flex;align-items:center;gap:10px;height:50px;padding:0 12px 0 6px;border-radius:25px;background:var(--glass-fill,rgba(255,255,255,.08));-webkit-backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));backdrop-filter:var(--glass-blur,blur(28px) saturate(190%));border:1px solid var(--ip-line,rgba(255,255,255,.08));border-top-color:var(--ip-line,rgba(255,255,255,.26));border-left-color:var(--ip-line,rgba(255,255,255,.26));box-shadow:var(--ip-shadow,inset 0 1px 1px rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.22));text-shadow:var(--ip-tshadow,0 1px 3px rgba(0,0,0,.22));color:inherit;font-family:inherit;text-align:left;touch-action:manipulation;cursor:pointer}
-      /* same width as the original dashboard's pills */
-      .chips button{flex:none;width:180px;padding-right:12px}
+      /* the original dashboard's 180px pills, a little narrower when that keeps six on one line beside the style button */
+      .chips button{flex:1 1 165px;max-width:180px;padding-right:12px}
       .chips button>span:last-child{min-width:0}
       .chips b,.chips small{overflow:hidden;text-overflow:ellipsis}
       .i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;--mdc-icon-size:20px}
@@ -40,7 +40,7 @@ class IpadTopBar extends HTMLElement {
         .style{margin-left:auto}
         .chips{order:1;flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr}
         .chips:empty{display:none}
-        .chips button{width:auto;min-width:0}
+        .chips button{max-width:none;min-width:0}
         .chips button.person+button:not(.person){grid-column-start:1}
       }
     </style>

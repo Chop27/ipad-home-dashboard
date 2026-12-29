@@ -8,12 +8,15 @@ A lightweight, iOS-style wall dashboard. Built for iPad, ideally 12.9": top bar,
 
 Made for tablets, and it works on phones too. On a phone held upright (screens up to 500px wide) the cards stack in one scrolling column, none taller than 410px. Set their order with `phone:` in `dashboard.yaml`, and use `phone_hide_pressure` on the Home card to leave out pressure readings for chosen areas. A phone held sideways gets the iPad layout, which is cramped there.
 
+## Version 1
+
+- **Three styles:** Light, Dark (charcoal) or Weather, picked with the round button left of the clock. Weather is the default and shows the sky background. Light and Dark are flat. Each device remembers its own choice
 - **Home:** one box per area, with readings, open doors, plants and switches
 - **Power Use:** current, today and month, split by device group
 - **Weather, calendar, speaker** cards
 - **Game Day:** the next round of each league you follow
 - **System:** server, external drive, cabinet sensors, router, speed test, guest Wi-Fi
-- A sky background that follows the sun, the weather and the moon phase
+- A sky background (Weather style) that follows the sun, the weather and the moon phase
 
 [Install guide](INSTALL.md) · [The cards and where their data comes from](CARDS.md)
 
@@ -169,7 +172,7 @@ nohup python3 -I /homeassistant/scripts/drive_health.py >/dev/null 2>&1 &
 
 ## Preview the backgrounds
 
-Add to the dashboard address: `?sky=day|night|sunrise|sunset`, `?weather=clear|partly|overcast|rain|snow|storm`, `?moon=full|first-quarter|...`, `?blur=off`.
+These work with the Weather style. Add to the dashboard address: `?sky=day|night|sunrise|sunset`, `?weather=clear|partly|overcast|rain|snow|storm`, `?moon=full|first-quarter|...`, `?blur=off`.
 
 ## Licence
 
