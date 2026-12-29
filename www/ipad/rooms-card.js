@@ -3,7 +3,7 @@
 // so new rooms and devices appear on their own.
 const ORDER = ['ac_unit', 'lights', 'mosquitos'];
 // r,g,b so the fill can be a tint of the ring colour
-const COLOR = { ac_unit: 'var(--ip-cyan,129,212,250)', lights: 'var(--ip-amber,245,184,46)', mosquitos: 'var(--ip-amber,245,184,46)' };
+const COLOR = { ac_unit: '129,212,250', lights: 'var(--ip-amber,245,184,46)', mosquitos: 'var(--ip-amber,245,184,46)' };
 
 class IpadRoomsCard extends HTMLElement {
   setConfig(config) {
@@ -21,7 +21,7 @@ class IpadRoomsCard extends HTMLElement {
       .room{flex:0 0 auto;display:grid;grid-template-columns:auto minmax(92px,1fr) minmax(0,auto);grid-template-areas:"icon title top" "icon title btns";align-content:center;align-items:center;column-gap:10px;padding:10px;border-radius:18px;background:var(--ip-inner,rgba(255,255,255,.04));border:1px solid var(--ip-line,rgba(255,255,255,.08))}
       .top{grid-area:top;display:flex;justify-content:flex-end;align-items:center;gap:6px;min-height:20px}
       .icon{grid-area:icon;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ip-chip,rgba(255,255,255,.08));color:var(--ip-muted,rgba(255,255,255,.55));--mdc-icon-size:22px}
-      .icon.on{background:rgba(var(--ip-amber,245,197,66),.2);color:rgb(var(--ip-amber,245,197,66))}
+      .icon.on{background:rgba(var(--ip-amber,245,197,66),var(--ip-on-alpha,.2));color:var(--ip-on-fg,rgb(var(--ip-amber,245,197,66)))}
       .title{grid-area:title;min-width:0}
       .status{font-size:11px;font-weight:400;color:var(--ip-muted,rgba(255,255,255,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -35,8 +35,8 @@ class IpadRoomsCard extends HTMLElement {
       .sensor{font-size:11px}
       /* plant moisture needs room for its number */
       .sensor.value{padding:0 10px}
-      .btn.on,.sensor.on{background:rgba(var(--c),.18);color:rgb(var(--c))}
-      .sensor{--c:var(--ip-orange,255,138,60)}
+      .btn.on,.sensor.on{background:rgba(var(--c),var(--ip-on-alpha,.18));color:var(--ip-on-fg,rgb(var(--c)))}
+      .sensor{--c:255,138,60}
       /* dry plant */
       .sensor.low{background:rgba(229,57,53,.2);color:var(--ip-bad,#ff6b68)}
       .off{opacity:.35}

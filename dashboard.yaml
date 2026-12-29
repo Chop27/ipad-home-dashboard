@@ -616,7 +616,12 @@ views:
           show_icon: false
           styles:
             card:
-            - background: var(--ip-card, linear-gradient(150deg, rgba(168, 32, 62, 0.84) 0%, rgba(116, 24, 48, 0.84) 100%))
+            - --ip-text: var(--ip-spk-text)
+            - --ip-muted: var(--ip-spk-muted)
+            - --ip-chip: var(--ip-spk-chip)
+            - --ip-line: var(--ip-spk-line)
+            - --ip-track: var(--ip-spk-track)
+            - background: var(--ip-spk, linear-gradient(150deg, rgba(168, 32, 62, 0.84) 0%, rgba(116, 24, 48, 0.84) 100%))
             - padding: 13px 16px 17px 14px
             - border-radius: 24px
             - border: 1px solid var(--ip-line, rgba(255, 190, 205, 0.10))
@@ -691,7 +696,7 @@ views:
                     <div style="display:flex;align-items:center;gap:12px;">
                       ${act('volume_down', 'Volume down', icon('mdi:volume-off', 17, 0.7))}
                       <div style="flex:1;height:7px;background:var(--ip-track, rgba(255,255,255,0.25));border-radius:4px;">
-                        <div style="width:${vol}%;height:100%;background:var(--ip-text, linear-gradient(90deg,rgba(255,255,255,0.8),#fff));border-radius:4px;box-shadow:var(--ip-glow, 0 0 6px rgba(255,255,255,0.6));"></div>
+                        <div style="width:${vol}%;height:100%;background:var(--ip-spk-text, linear-gradient(90deg,rgba(255,255,255,0.8),#fff));border-radius:4px;box-shadow:var(--ip-glow, 0 0 6px rgba(255,255,255,0.6));"></div>
                       </div>
                       ${act('volume_up', 'Volume up', icon('mdi:volume-high', 17, 0.85))}
                     </div>

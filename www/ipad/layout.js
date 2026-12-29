@@ -22,6 +22,11 @@ const FLAT = {
   '--glass-blur': 'none', '--ip-blur': 'none', '--ip-shadow': 'none', '--ip-tshadow': 'none', '--ip-glow': 'none',
   '--ip-tile-shadow': 'none', '--ip-tile-tv': '#2b2d31', '--ip-tile-grey': '#8a8a8e', '--ip-tile-blue': '#0a9bd1',
   '--ip-tile-ac': '#3aa7d9', '--ip-tile-vacuum': '#141414', '--ip-tile-red': '#d9264f',
+  // Rooms: something that is on is a solid circle with a dark icon
+  '--ip-amber': '242,184,36', '--ip-on-alpha': '1', '--ip-on-fg': '#2a1f00',
+  // the speaker card stays red
+  '--ip-spk': '#cd2048', '--ip-spk-text': '#fff', '--ip-spk-muted': 'rgba(255,255,255,.75)', '--ip-spk-chip': 'rgba(0,0,0,.16)',
+  '--ip-spk-line': 'transparent', '--ip-spk-track': 'rgba(255,255,255,.35)',
 };
 const flat = (bg, card, line, inner, chip, text, muted, extra) => ({
   bg,
@@ -34,7 +39,7 @@ const flat = (bg, card, line, inner, chip, text, muted, extra) => ({
 const THEMES = {
   light: flat('#eceef1', '#ffffff', '#e2e4e9', '#f4f5f7', '#e8eaee', '#15171c', '#676c77', {
     // darker status colours, readable on white
-    '--ip-amber': '168,112,0', '--ip-orange': '194,86,0', '--ip-cyan': '2,119,189', '--ip-ok': '#1a8a45', '--ip-warn': '#a86f00',
+    '--ip-cyan': '2,119,189', '--ip-ok': '#1a8a45', '--ip-warn': '#a86f00',
     '--ip-bad': '#c62828', '--ip-pink': '#c2185b', '--ip-alert-yellow': '#d99a00', '--ip-tile-plain': '#8e8e93',
     // the white weather icons are swapped for grey ones
     '--ip-wx-white': 'none', '--ip-wx-light': 'inline',
