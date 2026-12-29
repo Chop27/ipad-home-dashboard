@@ -27,6 +27,8 @@ Tap a light or mosquito button to switch it, and hold it for details. Tapping an
 
 ## Top bar
 
+![The top bar](docs/images/top-bar.png)
+
 | What you see | Where it comes from |
 |---|---|
 | People | every `person` that is not hidden. Name and icon from the person, Home or Away from its state |
@@ -48,6 +50,8 @@ template:
 
 ## Bottom bar
 
+![The bottom bar](docs/images/bottom-bar.png)
+
 | Pill | Counts | List |
 |---|---|---|
 | Lights | entities labelled `lights` that are on | tap to switch |
@@ -55,6 +59,8 @@ template:
 | Batteries | sensors labelled `battery` below 25% | lowest first, tap for history |
 
 ## Power Use
+
+![The Power Use card](docs/images/power-use.png)
 
 Lists every sensor labelled `current_consumption` that is using power.
 
@@ -68,6 +74,8 @@ The ring groups them by label: `meter_computer` and `meter_server` (Computers), 
 
 ## Weather
 
+![The weather card](docs/images/weather.png)
+
 | What you see | Where it comes from |
 |---|---|
 | City | the last part of your time zone, or `city_name` in the settings |
@@ -80,13 +88,19 @@ The [sensor list](README.md#pirateweather-sensors) is in the README. A windy hou
 
 ## Calendar
 
+![The calendar card](docs/images/calendar.png)
+
 Shows today's events and the next five days, next to the current month. It reads `sensor.calendar_events`, which you [add once](README.md#calendar-sensor). That sensor collects every calendar that is visible in Home Assistant, so hiding a calendar removes it from the card. All-day events are pink.
 
 ## Speaker
 
+![The speaker card](docs/images/speaker.png)
+
 Shows one media player: title, artist, artwork, play state and volume. It displays only. The buttons and the volume bar do not control the player.
 
 ## Game Day
+
+![The Game Day card](docs/images/game-day.png)
 
 1. You add one Team Tracker sensor per league, with team `*`.
 2. The card reads from those sensors only **which leagues you follow**.
@@ -95,6 +109,8 @@ Shows one media player: title, artist, artwork, play state and volume. It displa
 Each league gets a tab while it has matches nearby. It refreshes every 15 minutes, and every minute while a match is on.
 
 ## System
+
+![The System card, Server tab](docs/images/system-server.png)
 
 **Server tab**
 
