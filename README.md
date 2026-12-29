@@ -121,7 +121,7 @@ Follow the [install guide](INSTALL.md). The settings and labels it refers to are
 |---|---|---|
 | Top bar | `alerts` | list of `entity`, `name`, `label`, `icon`, `color` (red, orange, green, blue), `dismiss`. A chip shows while the entity is on. The ones in the file are examples and need your own sensors and helpers |
 | Weather | `entity`, `variables` | your weather entity; city name (blank uses your time zone's city), language, colours, sizes |
-| Speaker | `entity` | your media player. The buttons and volume bar only display, they do not control |
+| Speaker | `entity` | your media player. The buttons control it; the volume bar only shows the level |
 | Calendar | `entity` | `sensor.calendar_events` |
 | System | `drive_entity` | external drive sensor, see below. Remove the line to hide that section |
 | System | `cabinet` | `area` and `name` of a server cabinet with sensors. Remove to hide |

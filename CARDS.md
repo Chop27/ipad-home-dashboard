@@ -220,7 +220,7 @@ Shows today's events and the next five days, next to the current month. It reads
 
 ![The speaker card](docs/images/speaker.png)
 
-Shows one media player: title, artist, artwork, play state and volume. It displays only. The buttons and the volume bar do not control the player.
+Shows one media player: title, artist, artwork, play state and volume. Previous, play or pause, next, volume down and volume up control the player. The volume bar only shows the level.
 
 ## Game Day
 

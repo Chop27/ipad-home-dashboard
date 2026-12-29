@@ -677,19 +677,21 @@ views:
                 const isPlaying = entity.state === 'playing';
                 const vol = Math.round(entity.attributes.volume_level * 100) || 0;
                 const icon = (name, size, alpha) => `<ha-icon icon="${name}" style="--mdc-icon-size:${size}px;width:${size}px;height:${size}px;color:rgba(255,255,255,${alpha});"></ha-icon>`;
+                // a tappable wrapper that calls a media_player action on this card's speaker
+                const act = (service, label, html, style = 'padding:10px;margin:-10px;') => `<span role="button" tabindex="0" aria-label="${label}" onpointerdown="event.stopPropagation()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()" onkeyup="event.stopPropagation()" onclick="event.stopPropagation();document.querySelector('home-assistant').hass.callService('media_player','${service}',{entity_id:'${entity.entity_id}'})" style="display:flex;cursor:pointer;${style}">${html}</span>`;
                 return `
                   <div style="display:flex;flex-direction:column;gap:6px;">
                     <div style="display:flex;justify-content:space-around;align-items:center;padding:0 24px;">
-                      ${icon('mdi:rewind', 24, 0.8)}
-                      <div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);">${icon(isPlaying ? 'mdi:pause' : 'mdi:play', 22, 1)}</div>
-                      ${icon('mdi:fast-forward', 24, 0.8)}
+                      ${act('media_previous_track', 'Previous', icon('mdi:rewind', 24, 0.8), 'padding:10px;margin:-10px auto;')}
+                      ${act('media_play_pause', 'Play or pause', `<div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);">${icon(isPlaying ? 'mdi:pause' : 'mdi:play', 22, 1)}</div>`, '')}
+                      ${act('media_next_track', 'Next', icon('mdi:fast-forward', 24, 0.8), 'padding:10px;margin:-10px auto;')}
                     </div>
                     <div style="display:flex;align-items:center;gap:12px;">
-                      ${icon('mdi:volume-off', 17, 0.7)}
+                      ${act('volume_down', 'Volume down', icon('mdi:volume-off', 17, 0.7))}
                       <div style="flex:1;height:7px;background:rgba(255,255,255,0.25);border-radius:4px;">
                         <div style="width:${vol}%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.8),#fff);border-radius:4px;box-shadow:0 0 6px rgba(255,255,255,0.6);"></div>
                       </div>
-                      ${icon('mdi:volume-high', 17, 0.85)}
+                      ${act('volume_up', 'Volume up', icon('mdi:volume-high', 17, 0.85))}
                     </div>
                   </div>`;
               ]]]
