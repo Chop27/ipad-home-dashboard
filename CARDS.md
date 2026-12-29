@@ -168,8 +168,8 @@ Lists every sensor labelled `current_consumption` that is using power.
 | Tab | Where the numbers come from |
 |---|---|
 | Current | the meter itself, in watts. The centre shows `sensor.total_power_consumption` if you have it, otherwise the sum |
-| Today | the same device's "today" or "daily" energy sensor, or a utility meter `sensor.<name>_daily_energy` |
-| Month | the same, with "month" or `sensor.<name>_monthly_energy` |
+| Today | an energy sensor labelled `energy_today`. Without the label: the same device's "today" or "daily" sensor, or a utility meter `sensor.<name>_daily_energy` |
+| Month | the same, with `energy_month`, "month" or `sensor.<name>_monthly_energy` |
 
 The ring groups them by label: `meter_computer` and `meter_server` (Computers), `meter_tv` (TVs), `meter_ac` (A/C), `meter_appliance`, `meter_fridge` and `meter_vacuum` (Appliances), everything else (Other).
 
@@ -177,13 +177,16 @@ The ring groups them by label: `meter_computer` and `meter_server` (Computers), 
 
 Label each power meter (in watts) `current_consumption`, give it an area, and add one `meter_` label to choose its group. The room totals and the Current tab then work. You need no helpers.
 
-**Today and Month tabs.** If your plug already has "today" and "month" energy sensors, you are done. If not, create these helpers in **Settings > Devices & services > Helpers**. The example is for a meter called `sensor.fridge_power`.
+**Today and Month tabs.** If your plug already has "today" and "month" energy sensors, you are done. If its sensors are named differently, for example in another language, label them `energy_today` and `energy_month`.
+
+Some devices, such as Shelly plugs, have no daily or monthly sensors. Create them as helpers in **Settings > Devices & services > Helpers**. The example is for a meter called `sensor.fridge_power`.
 
 1. Only if the plug has no energy (kWh) sensor: create an **Integral** helper. Input: the power sensor. Method: left. Metric prefix: k. Time unit: hours.
 2. Create a **Utility Meter** helper named `Fridge daily energy`. Input: the energy sensor. Reset cycle: daily.
 3. Create another named `Fridge monthly energy` with a monthly cycle.
+4. Label the first `energy_today` and the second `energy_month`.
 
-The names matter: the card looks for `sensor.fridge_daily_energy` and `sensor.fridge_monthly_energy`.
+**How a helper is matched to its meter.** If Home Assistant lists the helper under the plug's device, the label is enough. If the helper stands on its own, its entity ID must also start with the meter's name (`sensor.fridge_...` for `sensor.fridge_power`). Naming it as above does that.
 
 **Optional: history of a room's total.** To open a graph when you tap a room's watts, create a **Template** helper of type **Sensor**, for example `Kitchen Current Consumption`, with this state:
 

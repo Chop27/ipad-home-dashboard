@@ -149,12 +149,13 @@ Create these labels and put them on entities. Rooms are your Home Assistant area
 | `humidity` | humidity sensor, when it is a separate device | rooms, cabinet |
 | `pressure` | pressure sensor | rooms, cabinet |
 | `current_consumption` | power meters in watts | rooms, Power Use |
+| `energy_today`, `energy_month` | a meter's daily and monthly energy sensors (optional, see [setting up power](CARDS.md#setting-up-power)) | Power Use |
 | `total_room_consumption` | a sensor with a room's total watts | rooms |
 | `meter_computer`, `meter_server`, `meter_tv`, `meter_appliance`, `meter_fridge`, `meter_ac`, `meter_vacuum`, `meter_mosqitos` | power meters, to pick the group and colour | Power Use |
 
 `meter_mosqitos` is spelled that way in the code.
 
-Power Use takes Today and Month from the meter's own "today" and "month" energy sensors, or from utility meters named `sensor.<name>_daily_energy` and `_monthly_energy`. `sensor.total_power_consumption` is optional. Without it the card adds up the meters.
+Power Use takes Today and Month from sensors labelled `energy_today` and `energy_month`, or finds them by name. See [setting up power](CARDS.md#setting-up-power). `sensor.total_power_consumption` is optional. Without it the card adds up the meters.
 
 ## External drive health (optional, read first)
 

@@ -109,19 +109,30 @@ class IpadConsumersCard extends HTMLElement {
     const known = new Set(list.map((d) => d.power));
     for (const [id, entry] of Object.entries(this._hass.entities || {})) {
       if (!known.has(id) && !entry.hidden && entry.labels?.includes(LABEL)) {
-        list.push({ power: id, day: this._energy(id, /today|daily/, 'daily'), month: this._energy(id, /month/, 'monthly') });
+        list.push({ power: id, day: this._energy(id, /today|daily/, 'daily', 'energy_today'), month: this._energy(id, /month/, 'monthly', 'energy_month') });
       }
     }
     return list;
   }
 
-  // The meter's own "today" or "month" sensor, or else a utility meter named after it (sensor.<name>_daily_energy).
-  _energy(power, pattern, period) {
+  // In order: a sensor with the label (on the meter's device, or with an ID that starts with the meter's name),
+  // then the device's own "today" or "month" sensor, then a utility meter named after it (sensor.<name>_daily_energy).
+  _energy(power, pattern, period, label) {
     const { entities, states } = this._hass;
     const device = entities[power]?.device_id;
-    const own = device && Object.keys(entities).find((id) => entities[id].device_id === device && pattern.test(id)
-      && states[id]?.attributes.device_class === 'energy');
-    const name = power.replace(/^sensor\.(meter_)?/, '').replace(/_(current_consumption|power)$/, '');
+    const short = (id) => id.replace(/^sensor\.(meter_)?/, '');
+    const nameOf = (id) => short(id).replace(/_(current_consumption|power)$/, '');
+    const name = nameOf(power);
+    const energy = (id) => states[id]?.attributes.device_class === 'energy';
+    const named = (id) => short(id).startsWith(`${name}_`);
+    const labelled = Object.keys(entities).filter((id) => entities[id].labels?.includes(label) && energy(id));
+    const onDevice = labelled.filter((id) => device && entities[id].device_id === device);
+    // A meter with a longer name that also fits wins, so "tv" does not take "tv_bedroom" sensors.
+    const longer = (id) => Object.keys(entities).some((other) => other !== power && entities[other].labels?.includes(LABEL)
+      && nameOf(other).length > name.length && short(id).startsWith(`${nameOf(other)}_`));
+    const tagged = onDevice.find(named) || onDevice[0] || labelled.find((id) => named(id) && !longer(id));
+    if (tagged) return tagged;
+    const own = device && Object.keys(entities).find((id) => entities[id].device_id === device && pattern.test(id) && energy(id));
     return own || [`sensor.${name}_${period}_energy`, `sensor.meter_${name}_${period}_energy`].find((id) => states[id]);
   }
 
