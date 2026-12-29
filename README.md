@@ -11,6 +11,8 @@ A lightweight, iOS-style wall dashboard. Built for a 2018 iPad Pro 12.9": top ba
 
 [Install guide](INSTALL.md) · [The cards and where their data comes from](CARDS.md)
 
+**Making changes.** I built this from my own dashboard with AI assistance. To adapt it, you can give an AI assistant the card file and describe what you want. Back up your dashboard first, don't paste passwords or tokens, and check the result before relying on it.
+
 ## Disclaimer
 
 - The look is iOS-style. This project is not affiliated with, endorsed by or sponsored by Apple.
