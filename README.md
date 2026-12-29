@@ -1,5 +1,7 @@
 # iPad home dashboard for Home Assistant
 
+**Before you start.** This was never meant to be public. It's the dashboard I made for my own home, and I'm sharing it because some people asked. Expect mistakes, and there may well be better ways to do some of it. With Claude's help I removed the hard-coded parts and rewrote much of the code, so others can use it.
+
 ![The whole dashboard on a clear night](docs/images/dashboard.png)
 
 A lightweight, iOS-style wall dashboard. Built for iPad, ideally 12.9": top bar, three columns (40/30/30), bottom bar, no page scroll. Plain JavaScript cards, no build step.
@@ -15,7 +17,7 @@ Made for tablets, and it works on phones too. On a phone held upright (screens u
 
 [Install guide](INSTALL.md) · [The cards and where their data comes from](CARDS.md)
 
-**Making changes.** I built this from my own dashboard with AI assistance. To adapt it, you can give an AI assistant the card file and describe what you want. Back up your dashboard first, don't paste passwords or tokens, and check the result before relying on it.
+**Making changes.** To adapt it, you can give an AI assistant the card file and describe what you want. Back up your dashboard first, don't paste passwords or tokens, and check the result before relying on it.
 
 ## Disclaimer
 
