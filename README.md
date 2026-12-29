@@ -1,0 +1,154 @@
+# iPad home dashboard for Home Assistant
+
+A lightweight, iOS-style wall dashboard. Built for a 2018 iPad Pro 12.9": top bar, three columns (40/30/30), bottom bar, no page scroll. Plain JavaScript cards, no build step.
+
+- **Home:** one box per area, with readings, open doors, plants and switches
+- **Power Use:** current, today and month, split by device group
+- **Weather, calendar, speaker** cards
+- **Game Day:** the next round of each league you follow
+- **System:** server, external drive, cabinet sensors, router, speed test, guest Wi-Fi
+- A sky background that follows the sun, the weather and the moon phase
+
+## Disclaimer
+
+- The look is iOS-style. This project is not affiliated with, endorsed by or sponsored by Apple.
+- Match data and team logos come from ESPN and belong to their owners. The ESPN address used here is not a documented or guaranteed API and can change or stop.
+- It was built for one home and **has not been tested on any other**. Back up your configuration before you try it, and expect to adjust things.
+
+## Requirements
+
+Home Assistant with areas and labels set up.
+
+From HACS:
+
+| Component | Used for |
+|---|---|
+| [button-card](https://github.com/custom-cards/button-card) | weather, calendar and speaker cards |
+| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | weather card layout |
+| [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) (optional) | hides the header on the tablet |
+| PirateWeather | weather card. It needs the forecast sensors, see below |
+| [Team Tracker](https://github.com/vasqued2/ha-teamtracker) (optional) | Game Day |
+
+Integrations built into Home Assistant:
+
+| Integration | Used for |
+|---|---|
+| Sun, Moon | background and moon |
+| Glances (optional) | System card, server readings |
+| Backup (optional) | last backup |
+| Speedtest.net (optional, turn polling off) | speed test tile |
+| UPnP/IGD (optional) | internet status and live traffic |
+| Vodafone Station (optional) | router readings, Wi-Fi, guest network, connected devices |
+
+A part whose integration is missing shows dashes or stays empty.
+
+### PirateWeather sensors
+
+The weather card reads sensors named after your weather entity (`weather.pirateweather` gives `sensor.pirateweather_...`). Enable them in the PirateWeather options:
+
+- hourly 1 to 12: `temperature_Nh`, `icon_Nh`, `wind_speed_Nh`
+- daily 0 to 7: `daytime_high_temperature_Nd`, `overnight_low_temperature_Nd`
+- `sunrise_0d`, `sunrise_1d`, `sunset_0d`, `sunset_1d`
+- `alerts` (optional)
+
+### Calendar sensor
+
+The calendar card reads `sensor.calendar_events`. Add this to `configuration.yaml`. It collects the next five days from every calendar that is visible in Home Assistant.
+
+```yaml
+template:
+  - trigger:
+      - trigger: time_pattern
+        minutes: /15
+      - trigger: homeassistant
+        event: start
+      - trigger: time
+        at: "00:01:00"
+    action:
+      - action: calendar.get_events
+        target:
+          entity_id: "{{ states.calendar | rejectattr('state', 'in', ['unavailable', 'unknown']) | map(attribute='entity_id') | reject('is_hidden_entity') | list }}"
+        data:
+          duration:
+            days: 5
+        response_variable: cal_response
+      - variables:
+          merged: "{{ merge_response(cal_response) | sort(attribute='start') | list }}"
+    sensor:
+      - name: Calendar Events
+        unique_id: calendar_events
+        icon: mdi:calendar
+        state: "{{ merged | count }}"
+        attributes:
+          events: "{{ merged }}"
+```
+
+### Team Tracker
+
+Add one sensor per league you want, with team `*`. Each one gets its own tab, named after the sensor. A tab is hidden while its league has no matches nearby.
+
+## Setup
+
+1. Copy `www/ipad` and `www/weather_icons` into your `/config/www/`.
+2. Settings > Dashboards > Resources. Add each of these as a **JavaScript module**: `/local/ipad/layout.js`, `/local/ipad/top-bar.js`, `/local/ipad/bottom-bar.js`, `/local/ipad/rooms-card.js`, `/local/ipad/consumers-card.js`, `/local/ipad/sports-card.js`, `/local/ipad/health-card.js`.
+3. Create a new dashboard, open the raw configuration editor and paste `dashboard.yaml`.
+4. Change the settings below to yours.
+5. Label your entities and give them areas.
+6. Open it on the tablet. After changing a card file, add or raise `?v=2` on its resource address so the browser loads the new copy.
+
+### Settings in `dashboard.yaml`
+
+| Card | Setting | What it is |
+|---|---|---|
+| Top bar | `alerts` | list of `entity`, `name`, `label`, `icon`, `color` (red, orange, green, blue), `dismiss`. A chip shows while the entity is on. The ones in the file are examples and need your own sensors and helpers |
+| Weather | `entity`, `variables` | your weather entity; city name (blank uses your time zone's city), language, colours, sizes |
+| Speaker | `entity` | your media player. The buttons and volume bar only display, they do not control |
+| Calendar | `entity` | `sensor.calendar_events` |
+| System | `drive_entity` | external drive sensor, see below. Remove the line to hide that section |
+| System | `cabinet` | `area` and `name` of a server cabinet with sensors. Remove to hide |
+| Layout, optional | `weather_entity`, `moon_entity` | only if the automatic choice for the background is wrong |
+
+The top bar shows every person that is not hidden, with the icon set on the person.
+
+### Labels
+
+Create these labels and put them on entities. Rooms are your Home Assistant areas, with their names, icons and order. An area appears once it has something to show.
+
+| Label | Put it on | Used by |
+|---|---|---|
+| `lights` | lights and switches for lamps | rooms, bottom bar |
+| `ac_unit` | air conditioners | rooms |
+| `mosquitos` | plugs you want switchable from the dashboard | rooms, bottom bar |
+| `on_off_plugs` | other plugs, shown but never switched | bottom bar |
+| `room_status` | plugs shown as a status icon in their room | rooms |
+| `door` | door, window and fridge contact sensors | rooms |
+| `moisture` | plant moisture sensors | rooms |
+| `battery` | battery level sensors | bottom bar |
+| `thermometer` | room temperature sensor (humidity from the same device is picked up) | rooms, cabinet |
+| `humidity` | humidity sensor, when it is a separate device | rooms, cabinet |
+| `pressure` | pressure sensor | rooms, cabinet |
+| `current_consumption` | power meters in watts | rooms, Power Use |
+| `total_room_consumption` | a sensor with a room's total watts | rooms |
+| `meter_computer`, `meter_server`, `meter_tv`, `meter_appliance`, `meter_fridge`, `meter_ac`, `meter_vacuum`, `meter_mosqitos` | power meters, to pick the group and colour | Power Use |
+
+`meter_mosqitos` is spelled that way in the code.
+
+Power Use takes Today and Month from the meter's own "today" and "month" energy sensors, or from utility meters named `sensor.<name>_daily_energy` and `_monthly_energy`. `sensor.total_power_consumption` is optional. Without it the card adds up the meters.
+
+## External drive health (optional, read first)
+
+`scripts/drive_health.py` publishes `sensor.external_drive` for a USB drive mounted by the Samba NAS app. It runs inside the Advanced SSH & Web Terminal app and uses `docker exec`, which needs **protection mode off** on that app. That gives the app full control of the host. Skip it if you are not comfortable with that, and remove `drive_entity`.
+
+Set `MOUNT` in the script, check the container name, copy it to `/config/scripts/`, and start it from the app's `init_commands`:
+
+```
+nohup python3 -I /homeassistant/scripts/drive_health.py >/dev/null 2>&1 &
+```
+
+## Preview the backgrounds
+
+Add to the dashboard address: `?sky=day|night|sunrise|sunset`, `?weather=clear|partly|overcast|rain|snow|storm`, `?moon=full|first-quarter|...`, `?blur=off`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). It covers the code and pictures in this repository, not ESPN data or logos or the components listed above.

@@ -1,0 +1,700 @@
+button_card_templates:
+  dynamic_weather_card:
+    styles:
+      card:
+      - height: 380px
+      - padding: 10px 15px
+      - background: var(--glass-fill, rgba(255, 255, 255, 0.08))
+      - border-radius: 24px
+      - border: 1px solid rgba(255, 255, 255, 0.08)
+      - position: relative
+      - box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 8px 28px rgba(0, 0, 0, 0.22)
+      - border-top-color: rgba(255, 255, 255, 0.26)
+      - border-left-color: rgba(255, 255, 255, 0.26)
+      - -webkit-backdrop-filter: var(--glass-blur, blur(28px) saturate(190%))
+      - backdrop-filter: var(--glass-blur, blur(28px) saturate(190%))
+      - text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22)
+      grid:
+      - grid-template-areas: |
+          "top"
+          "alert"
+          "middle"
+          "bottom"
+      - grid-template-rows: auto auto auto 1fr
+      - grid-template-columns: minmax(0, 1fr)
+    card_mod:
+      style: |
+        :host { display: block; position: relative; }
+views:
+- type: panel
+  title: Home
+  path: home
+  icon: mdi:home
+  cards:
+  - type: custom:ipad-layout
+    cards:
+    - area: 1 / 1 / 2 / 4
+      card:
+        type: custom:ipad-top-bar
+        alerts:
+        - entity: binary_sensor.door_open_alert
+          name: Main Door
+          label: Open
+          icon: mdi:door-open
+          color: red
+        - entity: binary_sensor.dishwasher_running
+          name: Dishwasher
+          label: Running
+          icon: mdi:dishwasher
+          color: orange
+        - entity: input_boolean.dishwasher_finished
+          name: Dishwasher
+          label: Finished
+          icon: mdi:dishwasher-alert
+          color: red
+          dismiss: true
+        - entity: binary_sensor.washing_machine_running
+          name: Washing Machine
+          label: Running
+          icon: mdi:washing-machine
+          color: orange
+        - entity: input_boolean.washing_machine_finished
+          name: Washing Machine
+          label: Finished
+          icon: mdi:washing-machine-alert
+          color: red
+          dismiss: true
+        - entity: input_boolean.plants_watered
+          name: Plants
+          label: Need Watering
+          icon: mdi:watering-can
+          color: red
+          dismiss: true
+    - area: 2 / 2
+      card:
+        type: custom:button-card
+        template: dynamic_weather_card
+        entity: weather.pirateweather
+        show_name: false
+        show_icon: false
+        show_state: false
+        variables:
+          sensor_prefix: ''
+          sun_entity: sun.sun
+          city_name: ''
+          locale: en-GB
+          hourly_slots: 8
+          fetch_hours: 12
+          daily_slots: 7
+          daily_slots_with_alert: 6
+          alert_max_chars: 40
+          wind_icon_above_kmh: 20
+          icon_path: /local/weather_icons/apple/
+          icon_format: png
+          labels:
+            high: H
+            low: L
+            more: '& {n} more'
+            numbers:
+            - one
+            - two
+            - three
+            - four
+            - five
+            - six
+            - seven
+            - eight
+            - nine
+            - ten
+            red_alert_words:
+            - red
+            orange_alert_words:
+            - orange
+          colors:
+            text: white
+            divider: rgba(255, 255, 255, 0.2)
+            bar_track: rgba(255, 255, 255, 0.1)
+            alert_red: '#ff3b30'
+            alert_orange: '#ff9500'
+            alert_yellow: '#ffcc00'
+          temperature_scale:
+          - - -10
+            - '#3d83f5'
+          - - 2
+            - '#77c5f6'
+          - - 12
+            - '#aae9d6'
+          - - 22
+            - '#f3cc57'
+          - - 30
+            - '#ef8e3f'
+          - - 40
+            - '#d64737'
+          - - 50
+            - '#c13b2a'
+          sizes:
+            city: 15
+            temperature: 40
+            text: 12
+            hour: 11
+            icon_now: 25
+            icon_hour: 20
+            icon_day: 20
+            alert_icon: 16
+            bar_height: 4
+          wet_conditions:
+          - rain
+          - rainy
+          - pouring
+          - lightning
+          - lightning-rainy
+          - thunderstorm
+          - hail
+          - snow
+          - snowy
+          - snowy-rainy
+          - sleet
+          icon_map:
+            sunny:
+            - clear-day
+            - weather-sunny
+            clear-day:
+            - clear-day
+            - weather-sunny
+            clear-night:
+            - clear-night
+            - weather-night
+            partly-cloudy-day:
+            - partly-cloudy-day
+            - weather-partly-cloudy
+            partly-cloudy-night:
+            - partly-cloudy-night
+            - weather-night-partly-cloudy
+            cloudy:
+            - cloudy
+            - weather-cloudy
+            fog:
+            - fog
+            - weather-fog
+            rain:
+            - rain
+            - weather-rainy
+            rainy:
+            - rain
+            - weather-rainy
+            pouring:
+            - heavy-rain
+            - weather-pouring
+            snow:
+            - snow
+            - weather-snowy
+            snowy:
+            - snow
+            - weather-snowy
+            snowy-rainy:
+            - freezing-rain
+            - weather-snowy-rainy
+            sleet:
+            - freezing-rain
+            - weather-snowy-rainy
+            hail:
+            - freezing-rain
+            - weather-hail
+            lightning:
+            - thunderstorms
+            - weather-lightning
+            lightning-rainy:
+            - thunderstorms
+            - weather-lightning-rainy
+            thunderstorm:
+            - thunderstorms
+            - weather-lightning
+            wind:
+            - wind
+            - weather-windy
+            windy:
+            - wind
+            - weather-windy
+            windy-variant:
+            - wind
+            - weather-windy-variant
+            exceptional:
+            - cloudy
+            - alert-circle-outline
+            sunrise:
+            - sunrise
+            - weather-sunset-up
+            sunset:
+            - sunset
+            - weather-sunset-down
+          prefix: |
+            [[[
+            return variables.sensor_prefix || entity.entity_id.replace(/^weather\./, 'sensor.');
+            ]]]
+          lang: |
+            [[[
+            return variables.locale || hass.locale?.language || 'en';
+            ]]]
+          esc: |
+            [[[
+            return (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+            ]]]
+          num: |
+            [[[
+            return (id) => {
+              const v = parseFloat(states[id]?.state);
+              return isNaN(v) ? null : v;
+            };
+            ]]]
+          deg: |
+            [[[
+            return (v) => (v === null || v === undefined || isNaN(v)) ? '--' : Math.round(v) + '°';
+            ]]]
+          icon: |
+            [[[
+            return (name, size, extra) => {
+              const key = String(name || 'cloudy').toLowerCase().trim();
+              const pair = variables.icon_map[key] || variables.icon_map.cloudy;
+              const box = `width: ${size}px; height: ${size}px; ${extra || ''}`;
+              if (!variables.icon_path) {
+                return `<ha-icon icon="mdi:${pair[1]}" style="display: inline-flex; --mdc-icon-size: ${size}px; color: ${variables.colors.text}; ${box}"></ha-icon>`;
+              }
+              const src = (file) => `${variables.icon_path}${file}.${variables.icon_format}`;
+              return `<img src="${src(pair[0])}" style="${box}" onerror="this.onerror=null; this.src='${src(variables.icon_map.cloudy[0])}';">`;
+            };
+            ]]]
+          alerts: |
+            [[[
+            return (() => {
+              const sensor = states[variables.prefix + '_alerts'];
+              const count = parseInt(sensor?.state) || 0;
+              if (!count) return [];
+              const a = sensor.attributes;
+              const list = [];
+              if (count === 1 && a.title) {
+                list.push({ title: a.title, description: a.description });
+              } else {
+                for (let i = 0; i < count; i++) {
+                  if (a['title_' + i]) list.push({ title: a['title_' + i], description: a['description_' + i] });
+                }
+              }
+              const rank = (title) => {
+                const t = String(title).toLowerCase();
+                if (variables.labels.red_alert_words.some((w) => t.includes(w))) return 1;
+                if (variables.labels.orange_alert_words.some((w) => t.includes(w))) return 2;
+                return 3;
+              };
+              return list.map((x) => ({ ...x, rank: rank(x.title) })).sort((x, y) => x.rank - y.rank);
+            })();
+            ]]]
+          days: |
+            [[[
+            return variables.alerts.length ? variables.daily_slots_with_alert : variables.daily_slots;
+            ]]]
+        custom_fields:
+          top:
+            card:
+              type: custom:button-card
+              styles:
+                grid:
+                - grid-template-areas: '"tl tr"'
+                - grid-template-columns: 1fr 1fr
+                card:
+                - background: none
+                - border: none
+                - border-radius: 0
+                - padding: 10px 0px 15px 0px
+                - display: flex
+                - justify-content: space-between
+                - align-items: center
+                - border-bottom: '[[[ return ''1px solid '' + variables.colors.divider; ]]]'
+              custom_fields:
+                tl: |
+                  [[[
+                  const city = variables.city_name || String(hass.config.time_zone).split('/').pop().replace(/_/g, ' ');
+                  return `<div style="text-align: left; color: ${variables.colors.text};">
+                            <div style="font-size: ${variables.sizes.city}px; font-weight: 600; margin-bottom: 5px; padding-left: 5px;">${variables.esc(city)}</div>
+                            <div style="font-size: ${variables.sizes.temperature}px; font-weight: 300; line-height: 1;">${variables.deg(entity?.attributes?.temperature)}</div>
+                          </div>`;
+                  ]]]
+                tr: |
+                  [[[
+                  if (!entity) return '';
+                  let condition = entity.state;
+                  if (condition === 'partlycloudy') {
+                    const up = states[variables.sun_entity]?.state !== 'below_horizon';
+                    condition = up ? 'partly-cloudy-day' : 'partly-cloudy-night';
+                  }
+                  const words = hass.formatEntityState ? hass.formatEntityState(entity) : entity.state;
+                  const title = words.replace(/(^|\s)\S/g, (l) => l.toUpperCase());
+                  const high = variables.deg(variables.num(variables.prefix + '_daytime_high_temperature_0d'));
+                  const low = variables.deg(variables.num(variables.prefix + '_overnight_low_temperature_0d'));
+                  const line = `font-size: ${variables.sizes.text}px; font-weight: 400; line-height: 1.5;`;
+                  return `<div style="text-align: right; color: ${variables.colors.text};">
+                            ${variables.icon(condition, variables.sizes.icon_now)}
+                            <div style="${line}">${variables.esc(title)}</div>
+                            <div style="${line} opacity: 0.9;">${variables.labels.high}: ${high} ${variables.labels.low}: ${low}</div>
+                          </div>`;
+                  ]]]
+          alert:
+            card:
+              type: custom:button-card
+              extra_styles: |
+                #container { display: flex !important; }
+              styles:
+                card:
+                - background: none
+                - border: none
+                - border-radius: 0
+                - padding: 8px 5px
+                - border-bottom: '[[[ return ''1px solid '' + variables.colors.divider; ]]]'
+                - display: '[[[ return variables.alerts.length ? ''block'' : ''none''; ]]]'
+                grid:
+                - grid-template-columns: minmax(0, 1fr)
+                custom_fields:
+                  i:
+                  - min-width: '0'
+              custom_fields:
+                i: |
+                  [[[
+                  const list = variables.alerts;
+                  if (!list.length) return '';
+                  const first = list[0];
+                  const color = [variables.colors.alert_red, variables.colors.alert_orange, variables.colors.alert_yellow][first.rank - 1];
+                  const max = variables.alert_max_chars;
+                  let text = String(first.description || first.title).split('.')[0].trim();
+                  if (text.length > max) text = text.substring(0, max) + '...';
+                  const rest = list.length - 1;
+                  const more = rest > 0 ? ' ' + variables.labels.more.replace('{n}', variables.labels.numbers[rest - 1] || rest) : '';
+                  const size = variables.sizes.alert_icon;
+                  return `<div style="display: flex; align-items: center; color: ${variables.colors.text}; opacity: 0.8;">
+                            <ha-icon icon="mdi:alert" style="width: ${size}px; height: ${size}px; --mdc-icon-size: ${size}px; color: ${color}; margin-right: 8px; flex-shrink: 0; display: flex; align-items: center;"></ha-icon>
+                            <span style="font-size: ${variables.sizes.text}px; font-weight: 700; line-height: ${size}px; display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${variables.esc(text + more)}</span>
+                          </div>`;
+                  ]]]
+          middle:
+            card:
+              type: custom:button-card
+              styles:
+                grid:
+                - grid-template-areas: '"forecast"'
+                - grid-template-columns: 1fr
+                card:
+                - background: none
+                - border: none
+                - border-radius: 0
+                - padding: 15px 0px 5px 0px
+                - border-bottom: '[[[ return ''1px solid '' + variables.colors.divider; ]]]'
+                custom_fields:
+                  forecast:
+                  - justify-self: stretch
+                  - align-self: stretch
+              custom_fields:
+                forecast: |
+                  [[[
+                  const now = new Date();
+                  const p = variables.prefix;
+                  const toKmh = { 'm/s': 3.6, 'mph': 1.609344, 'kn': 1.852, 'ft/s': 1.09728 };
+                  const points = [];
+                  for (let i = 1; i <= variables.fetch_hours; i++) {
+                    const temp = variables.num(`${p}_temperature_${i}h`);
+                    const sky = states[`${p}_icon_${i}h`]?.state;
+                    if (temp === null || !sky || sky === 'unknown' || sky === 'unavailable') continue;
+                    const wind = states[`${p}_wind_speed_${i}h`];
+                    const kmh = (parseFloat(wind?.state) || 0) * (toKmh[wind?.attributes?.unit_of_measurement] || 1);
+                    const windy = kmh > variables.wind_icon_above_kmh && !variables.wet_conditions.includes(sky);
+                    const time = new Date(now.getTime() + i * 3600000);
+                    time.setMinutes(0, 0, 0);
+                    points.push({ time, icon: windy ? 'wind' : sky, label: variables.deg(temp) });
+                  }
+                  if (!points.length) {
+                    return `<div style="color: ${variables.colors.text}; font-size: ${variables.sizes.text}px; white-space: normal;">No hourly sensors found (${variables.esc(p)}_temperature_1h)</div>`;
+                  }
+                  const hours = points.slice();
+                  for (const [name, icon] of [['sunrise_0d', 'sunrise'], ['sunrise_1d', 'sunrise'], ['sunset_0d', 'sunset'], ['sunset_1d', 'sunset']]) {
+                    const time = new Date(states[`${p}_${name}`]?.state || '');
+                    if (isNaN(time) || time <= now) continue;
+                    const near = hours.find((h) => Math.abs(h.time - time) < 3600000);
+                    points.push({ time, icon, label: near ? near.label : '--', sun: true });
+                  }
+                  points.sort((a, b) => a.time - b.time);
+                  const output = points.slice(0, variables.hourly_slots).map((item) => {
+                    const time = item.time.toLocaleTimeString(variables.lang, item.sun ? { hour: '2-digit', minute: '2-digit' } : { hour: '2-digit' });
+                    return `<div style="display: flex; flex-direction: column; align-items: center; padding: 0 2px; color: ${variables.colors.text};">
+                              <div style="font-size: ${variables.sizes.hour}px; margin-bottom: 8px; opacity: 0.8;">${time}</div>
+                              ${variables.icon(item.icon, variables.sizes.icon_hour, 'margin-bottom: 8px;')}
+                              <div style="font-size: ${variables.sizes.text}px; font-weight: 400;">${item.label}</div>
+                            </div>`;
+                  }).join('');
+                  return `<div style="display: flex; justify-content: space-between; width: 100%; padding: 0px 5px 10px 0px;">${output}</div>`;
+                  ]]]
+          bottom:
+            card:
+              type: custom:button-card
+              styles:
+                grid:
+                - grid-template-areas: '"i"'
+                - grid-template-columns: 1fr
+                card:
+                - background: none
+                - border: none
+                - border-radius: 0
+                - padding: 0
+                - margin: 0
+              custom_fields:
+                i: |
+                  [[[
+                  const p = variables.prefix;
+                  const rows = [];
+                  for (let i = 1; i <= variables.days; i++) {
+                    const low = variables.num(`${p}_overnight_low_temperature_${i}d`);
+                    const high = variables.num(`${p}_daytime_high_temperature_${i}d`);
+                    const sky = states[`${p}_icon_${i}d`]?.state;
+                    if (low === null && high === null && !sky) continue;
+                    rows.push({ i, low, high, sky });
+                  }
+                  if (!rows.length) {
+                    return `<div style="color: ${variables.colors.text}; font-size: ${variables.sizes.text}px; white-space: normal;">No daily sensors found (${variables.esc(p)}_daytime_high_temperature_1d)</div>`;
+                  }
+                  const lows = rows.map((r) => r.low).filter((v) => v !== null);
+                  const highs = rows.map((r) => r.high).filter((v) => v !== null);
+                  const min = Math.min(...lows, ...highs);
+                  const max = Math.max(...lows, ...highs);
+                  const range = max - min;
+
+                  // colour scale, converted to the unit the sensors use
+                  const unit = states[`${p}_daytime_high_temperature_1d`]?.attributes?.unit_of_measurement || entity?.attributes?.temperature_unit;
+                  const scale = variables.temperature_scale.map(([t, c]) => [String(unit).includes('F') ? t * 9 / 5 + 32 : t, c]);
+                  const colorAt = (temp) => {
+                    if (temp <= scale[0][0]) return scale[0][1];
+                    for (let i = 1; i < scale.length; i++) {
+                      if (temp <= scale[i][0]) {
+                        const t = (temp - scale[i - 1][0]) / (scale[i][0] - scale[i - 1][0]);
+                        const rgb = (c) => [1, 3, 5].map((at) => parseInt(c.slice(at, at + 2), 16));
+                        const a = rgb(scale[i - 1][1]);
+                        const b = rgb(scale[i][1]);
+                        return '#' + a.map((v, k) => Math.round(v * (1 - t) + b[k] * t).toString(16).padStart(2, '0')).join('');
+                      }
+                    }
+                    return scale[scale.length - 1][1];
+                  };
+                  const stops = [[0, colorAt(min)]];
+                  if (range > 0) {
+                    for (const [t, c] of scale) if (t > min && t < max) stops.push([(t - min) / range * 100, c]);
+                  }
+                  stops.push([100, colorAt(max)]);
+                  const gradient = stops.map(([pct, c]) => `${c} ${pct.toFixed(1)}%`).join(', ');
+
+                  const size = variables.sizes.text;
+                  const output = rows.map((row) => {
+                    const date = new Date();
+                    date.setDate(date.getDate() + row.i);
+                    const day = new Intl.DateTimeFormat(variables.lang, { weekday: 'short' }).format(date);
+                    let bar = '';
+                    if (row.low !== null && row.high !== null) {
+                      const width = range > 0 ? Math.max((row.high - row.low) / range * 100, 2) : 100;
+                      const left = range > 0 ? Math.min((row.low - min) / range * 100, 100 - width) : 0;
+                      const position = width < 100 ? left / (100 - width) * 100 : 0;
+                      bar = `<div style="position: absolute; left: ${left}%; width: ${width}%; height: 100%; background: linear-gradient(90deg, ${gradient}); background-size: ${(10000 / width).toFixed(2)}% 100%; background-position: ${position.toFixed(2)}% 0%; border-radius: 4px;"></div>`;
+                    }
+                    return `<div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 0; font-size: ${size}px; font-weight: 500; color: ${variables.colors.text}; width: 100%;">
+                              <div style="width: 30px; padding-left: 5px; text-align: left;">${day}</div>
+                              <div style="flex: none; width: 46px; display: flex; justify-content: center;">${variables.icon(row.sky, variables.sizes.icon_day)}</div>
+                              <div style="display: flex; flex: 1; min-width: 0; align-items: center;">
+                                <span style="font-weight: 400; opacity: 0.7; width: 20px; text-align: right;">${variables.deg(row.low)}</span>
+                                <div style="height: ${variables.sizes.bar_height}px; flex: 1; background: ${variables.colors.bar_track}; border-radius: 4px; margin: 0 12px; position: relative; overflow: hidden;">${bar}</div>
+                                <span style="font-weight: 400; opacity: 0.9; width: 30px; text-align: right;">${variables.deg(row.high)}</span>
+                              </div>
+                            </div>`;
+                  }).join('');
+                  return `<div style="width: 100%;">${output}</div>`;
+                  ]]]
+        styles:
+          custom_fields:
+            alert:
+            - min-width: '0'
+          card:
+          - height: 100%
+    - area: 4 / 1 / 5 / 4
+      card:
+        type: custom:ipad-bottom-bar
+    - area: 2 / 1 / 4 / 2
+      stack:
+      - card:
+          type: custom:ipad-rooms-card
+        size: 6
+      - card:
+          type: custom:ipad-consumers-card
+        size: 4
+    - area: 3 / 2
+      card:
+        type: custom:ipad-sports-card
+    - area: 2 / 3
+      stack:
+      - card:
+          type: custom:button-card
+          entity: sensor.calendar_events
+          show_name: false
+          show_label: false
+          styles:
+            card:
+            - background: linear-gradient(160deg, rgba(32, 33, 38, 0.68), rgba(14, 15, 18, 0.74))
+            - padding: 19px 6px 14px 18px
+            - border-radius: 24px
+            - border: 1px solid rgba(255, 255, 255, 0.08)
+            - height: 100%
+            - overflow: hidden
+            - box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 8px 28px rgba(0, 0, 0, 0.22)
+            - font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Roboto, sans-serif
+            - border-top-color: rgba(255, 255, 255, 0.26)
+            - border-left-color: rgba(255, 255, 255, 0.26)
+            - -webkit-backdrop-filter: blur(28px) saturate(190%)
+            - backdrop-filter: blur(28px) saturate(190%)
+            - text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22)
+            grid:
+            - grid-template-areas: '"left right"'
+            - grid-template-columns: 47% 53%
+            - grid-template-rows: 100%
+            - height: 100%
+            custom_fields:
+              left:
+              - justify-self: start
+              - align-self: stretch
+              - text-align: left
+              - width: 100%
+              - min-height: '0'
+              right:
+              - justify-self: stretch
+              - align-self: stretch
+              - min-height: '0'
+          custom_fields:
+            left: "[[[\n  const eventPink   = '#FF69B4';\n  const todayColor  = '#FF453A';\n  const bgHighlight = 'rgba(255, 105, 180, 0.15)';\n\n  const now   = new Date();\n  const dayName = now.toLocaleString('en-US', { weekday: 'long' });\n  const dayNum  = now.getDate();\n\n  function startOfDay(d) {\n    return new Date(d.getFullYear(), d.getMonth(), d.getDate());\n  }\n  function todayMidnight() {\n    return startOfDay(now);\n  }\n  function diffDays(d) {\n    return Math.round((startOfDay(d) - todayMidnight()) / 86400000);\n  }\n  function isAllDay(startStr) {\n    // all-day: \"2025-04-01\" (no T), timed: \"2025-04-01T14:00:00+...\"\n    return startStr && !startStr.includes('T');\n  }\n  function fmtTime(str) {\n    return new Date(str).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });\n  }\n\n  const calIconSvg = `\n    <svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"\
+              1.5\" y=\"2.5\" width=\"7\" height=\"6\" rx=\"1\" fill=\"none\" stroke=\"#20191d\" stroke-width=\"0.9\"/>\n      <line x1=\"1.5\" y1=\"4.5\" x2=\"8.5\" y2=\"4.5\" stroke=\"#20191d\" stroke-width=\"0.9\"/>\n      <line x1=\"3\" y1=\"1.5\" x2=\"3\" y2=\"3.5\" stroke=\"#20191d\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n      <line x1=\"7\" y1=\"1.5\" x2=\"7\" y2=\"3.5\" stroke=\"#20191d\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n      <circle cx=\"3.5\" cy=\"6.5\" r=\"0.7\" fill=\"#20191d\"/>\n      <circle cx=\"5.5\" cy=\"6.5\" r=\"0.7\" fill=\"#20191d\"/>\n    </svg>`;\n\n  function renderEvent(ev) {\n    if (isAllDay(ev.start)) {\n      return `\n        <div style=\"display:flex;align-items:center;gap:5px;background:${bgHighlight};border-radius:20px;padding:2px 10px 2px 2px;\">\n          <div style=\"background:${eventPink};border-radius:25px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;\">${calIconSvg}</div>\n  \
+              \        <span style=\"color:${eventPink};font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${ev.summary}</span>\n        </div>`;\n    } else {\n      return `\n        <div style=\"display:flex;align-items:center;gap:6px;padding:2px 4px;\">\n          <div style=\"width:3px;height:24px;background:rgba(255,255,255,0.3);border-radius:2px;flex-shrink:0;align-self:center;\"></div>\n          <div style=\"flex:1;min-width:0;\">\n            <div style=\"color:white;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${ev.summary}</div>\n            <div style=\"color:rgba(255,255,255,0.65);font-size:11px;white-space:nowrap;\">${fmtTime(ev.start)} – ${fmtTime(ev.end)}</div>\n          </div>\n        </div>`;\n    }\n  }\n\n  // ── Read events from sensor attribute ────────────────────────────────\n  const sensor = states['sensor.calendar_events'];\n  const allEvents = (sensor && sensor.attributes.events)\
+              \ ? sensor.attributes.events : [];\n\n  // Group into today vs upcoming days (within 5 days)\n  const todayEvents = [];\n  const dayMap = {}; // key: \"YYYY-MM-DD\" → { label, events[] }\n\n  for (const ev of allEvents) {\n    const startStr = ev.start;\n    const endStr   = ev.end;\n    const evDate   = new Date(startStr);\n    const endDate  = new Date(isAllDay(endStr) ? endStr + 'T00:00:00' : endStr);\n    const diff     = diffDays(isAllDay(startStr) ? new Date(startStr + 'T00:00:00') : evDate);\n  \n    // skip if ended before today\n    if (endDate <= todayMidnight()) continue;\n    // skip if starts more than 5 days away\n    if (diff > 5) continue;\n  \n    if (diff <= 0) {\n      // ongoing today (started today or in the past but not yet ended)\n      todayEvents.push(ev);\n    } else {\n      const key = isAllDay(startStr) ? startStr : startStr.substring(0, 10);\n      if (!dayMap[key]) {\n        const diff1 = diffDays(new Date(key + 'T00:00:00'));\n        const\
+              \ label = diff1 === 1\n          ? 'Tomorrow'\n          : new Date(key + 'T00:00:00').toLocaleString('en-US', { weekday: 'long' });\n        dayMap[key] = { label, events: [] };\n      }\n      dayMap[key].events.push(ev);\n    }\n  }\n\n  // Today section\n  const todayEvHtml = todayEvents.length > 0\n    ? `<div style=\"margin-top:4px;display:flex;flex-direction:column;gap:5px;\">${todayEvents.map(renderEvent).join('')}</div>`\n    : `<div style=\"display:flex;align-items:center;justify-content:flex-start;gap:4px;color:rgba(255,255,255,0.65);font-size:11px;margin-top:8px;white-space:nowrap;\"><svg width=\"14\" height=\"14\" viewBox=\"3 1 18 22\" preserveAspectRatio=\"xMinYMid meet\" style=\"flex:none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M8 2v5M16 2v5\"/></svg>No events today</div>`;\n\n  // Upcoming day groups\n  const upcomingHtml = Object.keys(dayMap).sort().map(key\
+              \ => {\n    const group = dayMap[key];\n    return `\n      <div style=\"color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;letter-spacing:0.5px;margin-top:5px;margin-bottom:5px;\">${group.label}</div>\n      <div style=\"display:flex;flex-direction:column;gap:5px;\">${group.events.map(renderEvent).join('')}</div>`;\n  }).join('');\n\n  return `\n    <div style=\"max-height:100%;overflow:hidden;\">\n    <div style=\"color:${todayColor};font-size:15px;font-weight:600;letter-spacing:0.5px;margin-bottom:2px;\">${dayName}<span style=\"display:inline-block;width:5px;height:5px;border-radius:50%;background:${todayColor};margin-left:4px;vertical-align:top;\"></span></div>\n    <div style=\"color:white;font-size:40px;font-weight:300;line-height:1;\">${dayNum}</div>\n    ${todayEvHtml}\n    ${upcomingHtml}\n    </div>\n  `;\n]]]\n"
+            right: |
+              [[[
+                const now       = new Date();
+                const monthName = now.toLocaleString('en-US', { month: 'long' });
+                const year      = now.getFullYear();
+                const month     = now.getMonth();
+                const today     = now.getDate();
+
+                const firstDaySunIdx = new Date(year, month, 1).getDay();
+                const firstDay       = firstDaySunIdx === 0 ? 6 : firstDaySunIdx - 1;
+                const daysInMonth    = new Date(year, month + 1, 0).getDate();
+
+                let t = `<div style="color:#FF453A;font-size:15px;font-weight:600;text-align:left;margin:0 0 6px 4px;letter-spacing:0.5px;">${monthName}</div>`;
+                t += `<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;margin-bottom:2px;">
+                        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>`;
+                t += `<div style="display:grid;grid-template-columns:repeat(7,1fr);flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);align-items:center;text-align:center;justify-items:center;">`;
+                for (let i = 0; i < firstDay; i++) t += `<span></span>`;
+                for (let d = 1; d <= daysInMonth; d++) {
+                  const s = d === today
+                    ? 'background:#FF453A;color:white;border-radius:50%;font-weight:bold;box-shadow:0 0 8px rgba(255,69,58,0.7);position:relative;top:-1px;line-height:24px!important;'
+                    : 'color:white;';
+                  t += `<span style="font-size:11px;width:22px;height:22px;line-height:22px;display:block;${s}">${d}</span>`;
+                }
+                t += `</div>`;
+                return `<div style="height:100%;box-sizing:border-box;padding:0 0 5px 6px;display:flex;flex-direction:column;">${t}</div>`;
+              ]]]
+        size: 1
+      - card:
+          type: custom:button-card
+          entity: media_player.living_room
+          show_name: false
+          show_icon: false
+          styles:
+            card:
+            - background: linear-gradient(150deg, rgba(168, 32, 62, 0.84) 0%, rgba(116, 24, 48, 0.84) 100%)
+            - padding: 13px 16px 17px 14px
+            - border-radius: 24px
+            - border: 1px solid rgba(255, 190, 205, 0.10)
+            - height: 100%
+            - overflow: hidden
+            - box-shadow: inset 0 1px 1px rgba(255, 210, 220, 0.20), 0 8px 28px rgba(0, 0, 0, 0.24)
+            - font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Roboto, sans-serif
+            - border-top-color: rgba(255, 190, 205, 0.34)
+            - border-left-color: rgba(255, 190, 205, 0.34)
+            - -webkit-backdrop-filter: blur(28px) saturate(190%)
+            - backdrop-filter: blur(28px) saturate(190%)
+            - text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22)
+            grid:
+            - grid-template-areas: '"top" "bottom"'
+            - grid-template-rows: minmax(0,1fr) auto
+            - grid-template-columns: 100%
+            - height: 100%
+            - row-gap: 6px
+            custom_fields:
+              top:
+              - align-self: start
+              - width: 100%
+              - min-height: '0'
+              bottom:
+              - align-self: end
+              - width: 100%
+          custom_fields:
+            top: |-
+              [[[
+                const img = entity.attributes.entity_picture;
+                const track = entity.attributes.media_title || 'Not Playing';
+                const artist = entity.attributes.media_artist || (() => {
+                  const reg = hass.entities?.[entity.entity_id] || {};
+                  const dev = hass.devices?.[reg.device_id] || {};
+                  const room = hass.areas?.[reg.area_id || dev.area_id]?.name;
+                  const speaker = [dev.manufacturer, dev.model].filter(Boolean).join(' ') || entity.attributes.friendly_name;
+                  return [speaker, room].filter(Boolean).join(' • ');
+                })();
+                const box = 'height:72px;width:72px;flex:none;border-radius:18px;border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 4px 12px rgba(90,0,20,0.25);';
+                const ring = (r) => `<path d="M ${50 - r * 0.71} ${50 - r * 0.71} A ${r} ${r} 0 0 0 ${50 - r * 0.71} ${50 + r * 0.71} M ${50 + r * 0.71} ${50 - r * 0.71} A ${r} ${r} 0 0 1 ${50 + r * 0.71} ${50 + r * 0.71}"/>`;
+                const art = img
+                  ? `<div style="${box}background:url('${img}') center/cover;"></div>`
+                  : `<div style="${box}position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,0.26),rgba(255,255,255,0.1));">
+                      <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,0.2);stroke-width:1.5;stroke-linecap:round;">${ring(29)}${ring(38)}${ring(46)}</svg>
+                      <ha-icon icon="mdi:music" style="--mdc-icon-size:36px;width:36px;height:36px;color:rgba(255,255,255,0.85);"></ha-icon>
+                    </div>`;
+                return `
+                  <div style="display:flex;align-items:center;position:relative;height:72px;">
+                    ${art}
+                    <div style="margin-left:16px;text-align:left;flex:1;min-width:0;">
+                      <div style="color:white;font-size:17px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${track}</div>
+                      <div style="color:rgba(255,255,255,0.65);font-size:11px;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${artist}</div>
+                    </div>
+                    <ha-icon icon="mdi:music" style="position:absolute;top:0;right:0;--mdc-icon-size:20px;width:20px;height:20px;color:rgba(255,255,255,0.8);"></ha-icon>
+                  </div>`;
+              ]]]
+            bottom: |-
+              [[[
+                const isPlaying = entity.state === 'playing';
+                const vol = Math.round(entity.attributes.volume_level * 100) || 0;
+                const icon = (name, size, alpha) => `<ha-icon icon="${name}" style="--mdc-icon-size:${size}px;width:${size}px;height:${size}px;color:rgba(255,255,255,${alpha});"></ha-icon>`;
+                return `
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div style="display:flex;justify-content:space-around;align-items:center;padding:0 24px;">
+                      ${icon('mdi:rewind', 24, 0.8)}
+                      <div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);">${icon(isPlaying ? 'mdi:pause' : 'mdi:play', 22, 1)}</div>
+                      ${icon('mdi:fast-forward', 24, 0.8)}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                      ${icon('mdi:volume-off', 17, 0.7)}
+                      <div style="flex:1;height:7px;background:rgba(255,255,255,0.25);border-radius:4px;">
+                        <div style="width:${vol}%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.8),#fff);border-radius:4px;box-shadow:0 0 6px rgba(255,255,255,0.6);"></div>
+                      </div>
+                      ${icon('mdi:volume-high', 17, 0.85)}
+                    </div>
+                  </div>`;
+              ]]]
+        size: 1
+    - area: 3 / 3
+      card:
+        type: custom:ipad-health-card
+        cabinet:
+          area: server
+          name: HA Cabinet
+        drive_entity: sensor.external_drive
+kiosk_mode:
+  mobile_settings:
+    custom_width: 1400
+    hide_header: true
