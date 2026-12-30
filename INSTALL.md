@@ -20,7 +20,7 @@ Copy the two folders inside `www` into `/config/www/`, so you end up with:
 
 ```
 /config/www/ipad/            the cards and backgrounds
-/config/www/weather_icons/   the weather icons (apple, and apple-light for the Light style)
+/config/www/weather_icons/   the weather icons (default, and default-light for the Light style)
 ```
 
 The Samba share or the File editor app both work. If `/config/www` did not exist before, restart Home Assistant once.

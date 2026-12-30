@@ -91,7 +91,7 @@ views:
           daily_slots_with_alert: 6
           alert_max_chars: 40
           wind_icon_above_kmh: 20
-          icon_path: /local/weather_icons/apple/
+          icon_path: /local/weather_icons/default/
           icon_format: png
           labels:
             high: H
